@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { RefreshCw, Save, FileText, CheckCircle2, AlertCircle, ShieldCheck, ShieldAlert } from 'lucide-react';
+import { RefreshCw, Save, Trash2, FileText, CheckCircle2, AlertCircle, ShieldCheck, ShieldAlert } from 'lucide-react';
 import { getToken } from '../../services/api.js';
 
 const envUrl = import.meta.env.VITE_API_BASE_URL;
@@ -26,6 +26,7 @@ export default function MaintenanceManager() {
   const [drafts, setDrafts] = useState({});
   const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState(null);
+  const [deletingId, setDeletingId] = useState(null);
   const [feedback, setFeedback] = useState({ type: '', message: '' });
 
   const loadRequests = useCallback(async () => {
@@ -95,6 +96,27 @@ export default function MaintenanceManager() {
     }
   };
 
+  const handleDelete = async (id) => {
+    if (!window.confirm('هل أنت متأكد من حذف طلب الصيانة هذا؟')) return;
+    setDeletingId(id);
+    setFeedback({ type: '', message: '' });
+    try {
+      const token = getToken();
+      const res = await fetch(`${API_BASE_URL.replace(/\/$/, '')}/admin/maintenance/${id}`, {
+        method: 'DELETE',
+        headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.message || 'فشل حذف طلب الصيانة.');
+      await loadRequests();
+      setFeedback({ type: 'success', message: 'تم حذف طلب الصيانة بنجاح.' });
+    } catch (err) {
+      setFeedback({ type: 'error', message: err.message || 'تعذر حذف طلب الصيانة.' });
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 text-slate-900 shadow-xs space-y-4">
       <div className="flex items-center justify-between gap-3">
@@ -150,7 +172,7 @@ export default function MaintenanceManager() {
                 <th className="py-3 px-3">التحقق</th>
                 <th className="py-3 px-3">موعد الزيارة</th>
                 <th className="py-3 px-3">الحالة</th>
-                <th className="py-3 px-3 text-center">حفظ</th>
+                <th className="py-3 px-3 text-center">الإجراءات</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
@@ -225,15 +247,26 @@ export default function MaintenanceManager() {
                       </select>
                     </td>
                     <td className="py-3 px-3 text-center whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={() => handleSave(item._id)}
-                        disabled={savingId === item._id}
-                        className="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center gap-1 transition disabled:opacity-60"
-                      >
-                        <Save className="w-3.5 h-3.5" />
-                        <span>{savingId === item._id ? 'جاري الحفظ...' : 'حفظ'}</span>
-                      </button>
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleSave(item._id)}
+                          disabled={savingId === item._id || deletingId === item._id}
+                          className="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center gap-1 transition disabled:opacity-60"
+                        >
+                          <Save className="w-3.5 h-3.5" />
+                          <span>{savingId === item._id ? 'جاري الحفظ...' : 'حفظ'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(item._id)}
+                          disabled={deletingId === item._id || savingId === item._id}
+                          className="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs inline-flex items-center gap-1 transition disabled:opacity-60"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>{deletingId === item._id ? 'جاري الحذف...' : 'حذف'}</span>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );

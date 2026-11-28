@@ -184,6 +184,30 @@ export function createMaintenanceHandlers(Model = MaintenanceRequest, LeadModel 
         });
       }
     },
+
+    // DELETE /api/admin/maintenance/:id (Protected)
+    async deleteRequest(req, res) {
+      try {
+        const deleted = await Model.findByIdAndDelete(req.params.id);
+
+        if (!deleted) {
+          return res.status(404).json({
+            success: false,
+            message: 'طلب الصيانة غير موجود.',
+          });
+        }
+
+        return res.status(200).json({
+          success: true,
+          message: 'تم حذف طلب الصيانة بنجاح.',
+        });
+      } catch (error) {
+        return res.status(500).json({
+          success: false,
+          message: 'فشل حذف طلب الصيانة.',
+        });
+      }
+    },
   };
 }
 
@@ -193,5 +217,6 @@ router.post('/maintenance', leadSubmissionLimiter, handlers.createRequest);
 router.get('/maintenance/track', handlers.trackRequest);
 router.get('/admin/maintenance', verifyToken, requireRole(ADMIN_ROLES), handlers.listRequests);
 router.patch('/admin/maintenance/:id', verifyToken, requireRole(ADMIN_ROLES), handlers.updateRequest);
+router.delete('/admin/maintenance/:id', verifyToken, requireRole(ADMIN_ROLES), handlers.deleteRequest);
 
 export default router;
