@@ -20,6 +20,10 @@ export default function ScrollToTop() {
       document.title = titles[pathname];
     } else if (pathname.startsWith('/projects/')) {
       document.title = 'تفاصيل المشروع | مُيسر للتطوير العقاري';
+    } else if (pathname === '/maintenance') {
+      document.title = 'طلبات الصيانة | مُيسر للتطوير العقاري';
+    } else {
+      document.title = 'الصفحة غير موجودة | مُيسر للتطوير العقاري';
     }
   }, [pathname]);
 

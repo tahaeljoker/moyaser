@@ -9,6 +9,7 @@ import AboutPage from './pages/AboutPage.jsx';
 import ServicesPage from './pages/ServicesPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import MaintenancePage from './pages/MaintenancePage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 import AdminLogin from './components/admin/AdminLogin.jsx';
 import AdminDashboard from './components/admin/AdminDashboard.jsx';
 import ProtectedRoute from './components/admin/ProtectedRoute.jsx';
@@ -49,8 +50,8 @@ export default function App() {
               }
             />
 
-            {/* Fallback Redirection */}
-            <Route path="*" element={<Navigate to="/" replace />} />
+            {/* 404 Not Found */}
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </BrowserRouter>
       </AuthProvider>

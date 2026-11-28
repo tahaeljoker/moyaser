@@ -204,7 +204,7 @@ export default function MaintenancePage() {
                   <input type="file" accept="image/*,.pdf,application/pdf" multiple onChange={handleFileUpload} disabled={uploading} className="hidden" />
                 </label>
               ) : (
-                <p className="text-[11px] text-slate-500">خدمة رفع المرفقات غير مفعلة حالياً في البيئة المحلية.</p>
+                <p className="text-[11px] text-slate-500">خدمة إرفاق الملفات غير متاحة مؤقتاً، ويمكنك إرسال الصور عبر الواتساب بعد إرسال الطلب.</p>
               )}
               {uploadError && <p className="text-rose-700 mt-1.5">{uploadError}</p>}
               {attachments.length > 0 && (

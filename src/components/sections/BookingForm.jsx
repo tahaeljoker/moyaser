@@ -1,20 +1,24 @@
 import { useState } from 'react';
 import { CheckCircle2, Clock } from 'lucide-react';
-import { brand, properties } from '../../data/projectData.js';
 import { createLead } from '../../services/api.js';
 import PhoneInputWithCountry from '../ui/PhoneInputWithCountry.jsx';
 
-const fmt = (n) => new Intl.NumberFormat('en-US').format(n);
-
-export default function BookingForm({ onBookingSuccess, onShowToast, projectId = null, projectName = '', selectedUnitCode = '' }) {
+export default function BookingForm({
+  onBookingSuccess,
+  onShowToast,
+  projectId = null,
+  projectName = '',
+  selectedUnitCode = '',
+  unitOptions = [],
+}) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('+966');
-  const [propertyId, setPropertyId] = useState('');
+  const [selectedOption, setSelectedOption] = useState('');
   const [preferredTime, setPreferredTime] = useState('عصراً');
   const [payment, setPayment] = useState('تمويل بنكي مدعوم');
   const [notes, setNotes] = useState('');
   const [notice, setnotice] = useState('');
-const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -30,15 +34,13 @@ const [isSubmitting, setIsSubmitting] = useState(false);
       return;
     }
 
-    const selectedProp = properties.find((p) => p.id === propertyId);
-    const propLabel = selectedProp
-      ? `${selectedProp.title} — ${selectedProp.cityDistrict} (${selectedProp.area}) — ${fmt(selectedProp.price)} ر.س`
-      : 'لم يتم تحديد عقار محدد';
+    const matchedOption = unitOptions.find(([val]) => val === selectedOption);
+    const optionLabel = matchedOption ? matchedOption[1] : '';
 
     setIsSubmitting(true);
-  setnotice('');
+    setnotice('');
 
-        let ticket = null;
+    let ticket = null;
 
     try {
       const res = await createLead({
@@ -49,8 +51,8 @@ const [isSubmitting, setIsSubmitting] = useState(false);
         paymentMethod: payment,
         projectId: projectId || undefined,
         projectName: projectName || undefined,
-        unitCode: selectedUnitCode || undefined,
-        notes: `${selectedProp ? `العقار: ${propLabel} | ` : ''}${notes.trim()}`,
+        unitCode: selectedUnitCode || selectedOption || undefined,
+        notes: `${optionLabel ? `الوحدة: ${optionLabel} | ` : ''}${notes.trim()}`,
       });
 
       if (res?.data?.ticketNumber) {
@@ -72,7 +74,7 @@ const [isSubmitting, setIsSubmitting] = useState(false);
       ticket,
       name: name.trim(),
       phone: cleanPhone,
-      property: propLabel,
+      property: optionLabel || 'لم يتم تحديد وحدة محددة',
       preferredTime,
       paymentMethod: payment,
       timestamp: new Date().toLocaleDateString('ar-SA', {
@@ -100,7 +102,9 @@ const [isSubmitting, setIsSubmitting] = useState(false);
             خطوة نحو الاستقرار
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#f4efe2] mt-3 font-heading">
-            احجز استشارتك أو وحدتك في تاون هاوس الشامخة
+            {projectName?.trim()
+              ? `احجز استشارتك أو وحدتك في ${projectName.trim()}`
+              : 'احجز استشارتك أو وحدتك في تاون هاوس الشامخة'}
           </h2>
           <p className="text-stone-300 mt-2 text-xs sm:text-sm">
             فريق مُيسّر للتطوير العقاري مستعد لتسهيل إجراءات التملك والتمويل البنكي المتوافق مع الشريعة.
@@ -135,14 +139,14 @@ const [isSubmitting, setIsSubmitting] = useState(false);
             <div>
               <label className="block text-xs font-bold text-stone-200 mb-2">الوحدة أو النموذج المرغوب</label>
               <select
-                value={propertyId}
-                onChange={(e) => setPropertyId(e.target.value)}
+                value={selectedOption}
+                onChange={(e) => setSelectedOption(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl bg-[#06261c]/80 border border-white/15 text-stone-200 text-xs focus:outline-none focus:border-[#c9ab68]"
               >
                 <option value="">استشارة عامة لكافة النماذج المتاحة</option>
-                {properties.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.title} — {p.cityDistrict} ({p.area})
+                {unitOptions.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
                   </option>
                 ))}
               </select>

@@ -18,6 +18,7 @@ import VideoTourModal from './modals/VideoTourModal.jsx';
 import FloorPlanModal from './modals/FloorPlanModal.jsx';
 import BookingConfirmationModal from './modals/BookingConfirmationModal.jsx';
 import Toast from './ui/Toast.jsx';
+import { units as staticUnits } from '../data/unitsData.js';
 
 export default function PublicShowcase() {
   const [siteSettings, setSiteSettings] = useState(null);
@@ -103,7 +104,11 @@ export default function PublicShowcase() {
         </Reveal>
 
         <Reveal direction="up">
-          <BookingForm onBookingSuccess={handleBookingSuccess} onShowToast={showToast} />
+          <BookingForm
+            onBookingSuccess={handleBookingSuccess}
+            onShowToast={showToast}
+            unitOptions={staticUnits.map((u) => [u.unitCode, `وحدة ${u.unitCode} — نموذج ${u.model}`])}
+          />
         </Reveal>
       </main>
 

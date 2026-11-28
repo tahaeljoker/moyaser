@@ -54,7 +54,6 @@ export default function Footer({ settings = null }) {
               <Link to="/about" className="hover:text-[#c9ab68] transition">من نحن</Link>
               <Link to="/services" className="hover:text-[#c9ab68] transition">خدماتنا</Link>
               <Link to="/contact" className="hover:text-[#c9ab68] transition">تواصل معنا</Link>
-              <Link to="/admin" className="hover:text-[#c9ab68] transition">لوحة التحكم</Link>
             </div>
           </div>
         </div>
