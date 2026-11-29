@@ -54,8 +54,12 @@ export async function seedDatabase() {
   }
 
   // 2. Seed Default Admin User (Idempotent)
-  const adminEmail = (process.env.ADMIN_EMAIL || 'admin@muyassar-ra.com').toLowerCase().trim();
-  const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@123456';
+  const adminEmail = (process.env.ADMIN_EMAIL || '').toLowerCase().trim();
+  const adminPassword = process.env.ADMIN_PASSWORD || '';
+
+  if (!adminEmail || !adminPassword) {
+    throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD environment variables are required to seed the admin user.');
+  }
 
   const existingAdmin = await User.findOne({ email: adminEmail });
   if (!existingAdmin) {

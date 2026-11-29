@@ -26,16 +26,16 @@ router.post('/login', authLimiter, async (req, res) => {
       console.warn('[Auth] DB lookup warning:', dbErr.message);
     }
 
-    // Direct fallback for main admin credentials if DB is connecting or waking up
-    const fallbackAdminEmail = (process.env.ADMIN_EMAIL || 'admin@muyassar-ra.com').toLowerCase().trim();
-    const fallbackAdminPass = process.env.ADMIN_PASSWORD || 'Muyassar@2026';
+    // Admin credentials from environment variables only (fail closed if unset)
+    const envAdminEmail = (process.env.ADMIN_EMAIL || '').toLowerCase().trim();
+    const envAdminPass = process.env.ADMIN_PASSWORD || '';
 
     if (!user) {
-      if (cleanEmail === fallbackAdminEmail && (String(password) === fallbackAdminPass || String(password) === 'Muyassar@2026' || String(password) === 'Muyassar@2025')) {
+      if (envAdminEmail && envAdminPass && cleanEmail === envAdminEmail && String(password) === envAdminPass) {
         user = {
           _id: 'admin-super-id',
           name: 'المدير العام',
-          email: fallbackAdminEmail,
+          email: envAdminEmail,
           role: 'admin',
         };
       } else {
