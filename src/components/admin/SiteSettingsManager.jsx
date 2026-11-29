@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Settings, Save, RefreshCw, CheckCircle2, AlertCircle, Bell, Share2, Eye, MapPin } from 'lucide-react';
 import { fetchSiteSettings, updateSiteSettings } from '../../services/api.js';
+import SiteContentEditor, { DEFAULT_SITE_CONTENT, mergeSiteContent } from './SiteContentEditor.jsx';
 
 const SITE_COPY_FIELDS = [
   ['footerBadge1', 'شارة التذييل 1', 40, false, 'وحدات مستقلة'],
@@ -33,6 +34,7 @@ export default function SiteSettingsManager() {
     officeInfo: { address: 'الدمام — حي حديقة الأثير', workingHours: 'السبت - الخميس: 9:00 ص - 9:00 م' },
     visibleSections: { gallery: true, models: true, unitMatrix: true, location: true, specs: true, guarantees: true, afterSales: true, partners: true },
     siteCopy: {},
+    siteContent: DEFAULT_SITE_CONTENT,
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -57,6 +59,7 @@ export default function SiteSettingsManager() {
             ...(res.data.visibleSections || {}),
           },
           siteCopy: res.data.siteCopy || {},
+          siteContent: mergeSiteContent(res.data.siteContent),
         });
       }
     } catch (err) { setStatus({ type: 'error', msg: err.message || 'تعذر تحميل الإعدادات.' }); }
@@ -239,6 +242,11 @@ export default function SiteSettingsManager() {
             })}
           </div>
         </div>
+
+        <SiteContentEditor
+          value={form.siteContent}
+          onChange={(nextContent) => setForm({ ...form, siteContent: nextContent })}
+        />
 
         <button type="submit" disabled={saving} className="py-2.5 px-5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold transition flex items-center gap-1.5 shadow-xs disabled:opacity-60">
           <Save className="w-3.5 h-3.5" /><span>{saving ? 'جاري الحفظ...' : 'حفظ الإعدادات'}</span>

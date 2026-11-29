@@ -15,8 +15,33 @@ const SPECS = [
   { label: 'الاستقلالية', value: 'وحدات مستقلة بالكامل' },
 ];
 
-export default function FeaturedShamkha() {
+export default function FeaturedShamkha({ settings = null }) {
   const [activeMedia, setActiveMedia] = useState(0);
+  const fp = settings?.siteContent?.featuredProject;
+  const pickStr = (v, fb) => (typeof v === 'string' && v.trim() ? v.trim() : fb);
+
+  const badge = pickStr(fp?.badge, 'المشروع الأيقوني الرائد');
+  const title = pickStr(fp?.title, 'تاون هاوس الشامخة — الدمام');
+  const description = pickStr(
+    fp?.description,
+    'مجتمع سكني متكامل يجمع بين الاستقلالية الإنشائية التامة وجودة البناء المستدامة في موقع استراتيجي مطل مباشرة على حديقة الأثير العامة.'
+  );
+  const ctaLabel = pickStr(fp?.ctaLabel, 'استعرض تفاصيل المشروع');
+
+  const validSpecs = Array.isArray(fp?.specs)
+    ? fp.specs
+        .filter((s) => s && typeof s.label === 'string' && s.label.trim() && typeof s.value === 'string' && s.value.trim())
+        .map((s) => ({ label: s.label.trim(), value: s.value.trim() }))
+    : [];
+  const specs = validSpecs.length > 0 ? validSpecs : SPECS;
+
+  const validMedia = Array.isArray(fp?.media)
+    ? fp.media
+        .filter((m) => m && typeof m.label === 'string' && m.label.trim() && typeof m.url === 'string' && m.url.trim())
+        .map((m) => ({ label: m.label.trim(), url: m.url.trim() }))
+    : [];
+  const mediaViews = validMedia.length > 0 ? validMedia : MEDIA_VIEWS;
+  const currentMedia = mediaViews[activeMedia] || mediaViews[0];
 
   return (
     <section className="py-20 md:py-28 bg-white border-b border-slate-200/80 overflow-hidden" dir="rtl">
@@ -26,13 +51,13 @@ export default function FeaturedShamkha() {
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-bold text-[#0A2E23]">
               <Layers className="w-3.5 h-3.5 text-[#0A2E23]" />
-              <span>المشروع الأيقوني الرائد</span>
+              <span>{badge}</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-black font-heading text-slate-900 leading-tight">
-              تاون هاوس الشامخة — الدمام
+              {title}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              مجتمع سكني متكامل يجمع بين الاستقلالية الإنشائية التامة وجودة البناء المستدامة في موقع استراتيجي مطل مباشرة على حديقة الأثير العامة.
+              {description}
             </p>
           </div>
 
@@ -40,7 +65,7 @@ export default function FeaturedShamkha() {
             to="/projects/shamkha"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 hover:border-[#0A2E23] text-[#0A2E23] text-xs font-bold transition duration-300 hover:bg-[#F8F7F4] self-start md:self-auto whitespace-nowrap shrink-0"
           >
-            <span>استعرض تفاصيل المشروع</span>
+            <span>{ctaLabel}</span>
             <ArrowLeft className="w-4 h-4" />
           </Link>
         </div>
@@ -51,8 +76,8 @@ export default function FeaturedShamkha() {
             {/* Visual Media Column */}
             <div className="lg:col-span-7 relative min-h-[320px] sm:min-h-[420px] bg-slate-950 overflow-hidden group">
               <img
-                src={MEDIA_VIEWS[activeMedia].url}
-                alt="تاون هاوس الشامخة"
+                src={currentMedia.url}
+                alt={title}
                 className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
@@ -67,7 +92,7 @@ export default function FeaturedShamkha() {
               {/* Media Thumbnails Switcher */}
               <div className="absolute bottom-4 right-4 left-4 z-10 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  {MEDIA_VIEWS.map((view, idx) => (
+                  {mediaViews.map((view, idx) => (
                     <button
                       key={idx}
                       onClick={() => setActiveMedia(idx)}
@@ -102,7 +127,7 @@ export default function FeaturedShamkha() {
 
                 {/* Key Spec Grid */}
                 <div className="grid grid-cols-2 gap-3 pt-2">
-                  {SPECS.map((item, i) => (
+                  {specs.map((item, i) => (
                     <div key={i} className="p-3 rounded-xl bg-[#F8F7F4] border border-slate-200/80">
                       <span className="text-[10px] text-slate-500 block font-medium">{item.label}</span>
                       <span className="text-xs sm:text-sm font-bold text-slate-900 font-heading tabular-nums mt-0.5 block">

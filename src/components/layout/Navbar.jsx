@@ -11,7 +11,7 @@ const navItems = [
   { to: '/contact', label: 'تواصل معنا' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ settings = null }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -20,7 +20,16 @@ export default function Navbar() {
   const linkRefs = useRef([]);
   const { pathname } = useLocation();
 
-  const activeIdx = navItems.findIndex((item) =>
+  const sc = settings?.siteContent;
+  const validLinks = Array.isArray(sc?.navbarLinks)
+    ? sc.navbarLinks
+        .filter((l) => l && typeof l.label === 'string' && l.label.trim() && typeof l.to === 'string' && l.to.trim())
+        .map((l) => ({ label: l.label.trim(), to: l.to.trim() }))
+    : [];
+  const activeNavItems = validLinks.length > 0 ? validLinks : navItems;
+  const logoSrc = typeof sc?.logoPath === 'string' && sc.logoPath.trim() ? sc.logoPath.trim() : brand.logo;
+
+  const activeIdx = activeNavItems.findIndex((item) =>
     item.to === '/' ? pathname === '/' : pathname === item.to || pathname.startsWith(`${item.to}/`)
   );
 
@@ -63,7 +72,7 @@ export default function Navbar() {
           <Link to="/" className="flex items-center py-1 group shrink-0" title={brand.developer}>
             {!logoError ? (
               <img
-                src={brand.logo}
+                src={logoSrc}
                 alt={brand.developer}
                 className="h-16 sm:h-20 w-auto max-w-none object-contain transition duration-300 group-hover:opacity-90"
                 onError={() => setLogoError(true)}
@@ -96,7 +105,7 @@ export default function Navbar() {
                 transition: 'transform 0.35s ease-in-out, width 0.35s ease-in-out, opacity 0.2s ease',
               }}
             />
-            {navItems.map((item, idx) => (
+            {activeNavItems.map((item, idx) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -135,7 +144,7 @@ export default function Navbar() {
 
         {mobileMenuOpen && (
           <div className="pointer-events-auto lg:hidden mt-2 mb-2.5 mx-[10px] sm:mx-[60px] max-h-[calc(100dvh-108px)] sm:max-h-[calc(100dvh-134px)] overflow-y-auto overscroll-contain rounded-2xl bg-[rgba(255,255,255,0.97)] backdrop-blur-md border border-slate-200/80 shadow-lg px-4 pt-3 pb-5 space-y-1.5">
-            {navItems.map((item) => (
+            {activeNavItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}

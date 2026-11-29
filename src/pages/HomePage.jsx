@@ -31,13 +31,13 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans" dir="rtl">
-      <Navbar />
+      <Navbar settings={settings} />
 
       {/* 1. Hero with large property visual primacy */}
       <Hero settings={settings} />
 
       {/* 2. Featured Flagship Project: Shamkha Townhouse */}
-      <FeaturedShamkha />
+      <FeaturedShamkha settings={settings} />
 
       {/* 3. Projects from Data */}
       <HomeProjects projects={projects} loading={loading} />

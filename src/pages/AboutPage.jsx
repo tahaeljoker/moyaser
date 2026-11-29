@@ -5,6 +5,7 @@ import Navbar from '../components/layout/Navbar.jsx';
 import Footer from '../components/layout/Footer.jsx';
 import FloatingWhatsApp from '../components/ui/FloatingWhatsApp.jsx';
 import { brand } from '../data/projectData.js';
+import { fetchSiteSettings } from '../services/api.js';
 
 const VALUES = [
   {
@@ -30,16 +31,30 @@ const VALUES = [
 ];
 
 export default function AboutPage() {
+  const [settings, setSettings] = useState(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setMounted(true));
+    fetchSiteSettings().then((r) => r?.data && setSettings(r.data)).catch(() => {});
     return () => cancelAnimationFrame(id);
   }, []);
 
+  const rawValues = settings?.siteContent?.aboutValues;
+  const validValues = Array.isArray(rawValues)
+    ? rawValues
+        .filter((v) => v && typeof v.title === 'string' && v.title.trim() && typeof v.desc === 'string' && v.desc.trim())
+        .map((v, idx) => ({
+          icon: VALUES[idx % VALUES.length].icon,
+          title: v.title.trim(),
+          desc: v.desc.trim(),
+        }))
+    : [];
+  const values = validValues.length > 0 ? validValues : VALUES;
+
   return (
     <div className="min-h-screen bg-[#ece6d6] text-[#0a2e23] flex flex-col font-sans" dir="rtl">
-      <Navbar />
+      <Navbar settings={settings} />
 
       {/* 1. Hero */}
       <section
@@ -189,7 +204,7 @@ export default function AboutPage() {
 
             {/* Left Side: 2x2 Values Cards Grid */}
             <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-[20px]">
-              {VALUES.map((v, idx) => {
+              {values.map((v, idx) => {
                 const Icon = v.icon;
                 return (
                   <div

@@ -11,7 +11,15 @@ export default function Hero({ settings = null }) {
 
   useEffect(() => {
     const rafId = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(rafId);
+    const sc = settings?.siteContent;
+  const pickStr = (v, fb) => (typeof v === 'string' && v.trim() ? v.trim() : fb);
+  const heroEyebrow = pickStr(sc?.heroEyebrow, 'ميسر للتطوير العقاري');
+  const heroTitleLine1 = pickStr(sc?.heroTitleLine1, 'مجتمعات سكنية مستقلة');
+  const heroTitleLine2 = pickStr(sc?.heroTitleLine2, 'بالمنطقة الشرقية');
+  const heroCtaPrimary = pickStr(sc?.heroCtaPrimary, 'استكشف مشاريعنا ←');
+  const heroCtaSecondary = pickStr(sc?.heroCtaSecondary, 'احجز معاينة');
+
+  return () => cancelAnimationFrame(rafId);
   }, []);
 
   useEffect(() => {
@@ -50,11 +58,27 @@ export default function Hero({ settings = null }) {
     heroEl.addEventListener('pointermove', onPointerMove, { passive: true });
     frameId = requestAnimationFrame(tick);
 
-    return () => {
+    const sc = settings?.siteContent;
+  const pickStr = (v, fb) => (typeof v === 'string' && v.trim() ? v.trim() : fb);
+  const heroEyebrow = pickStr(sc?.heroEyebrow, 'ميسر للتطوير العقاري');
+  const heroTitleLine1 = pickStr(sc?.heroTitleLine1, 'مجتمعات سكنية مستقلة');
+  const heroTitleLine2 = pickStr(sc?.heroTitleLine2, 'بالمنطقة الشرقية');
+  const heroCtaPrimary = pickStr(sc?.heroCtaPrimary, 'استكشف مشاريعنا ←');
+  const heroCtaSecondary = pickStr(sc?.heroCtaSecondary, 'احجز معاينة');
+
+  return () => {
       heroEl.removeEventListener('pointermove', onPointerMove);
       if (frameId !== null) cancelAnimationFrame(frameId);
     };
   }, []);
+
+  const sc = settings?.siteContent;
+  const pickStr = (v, fb) => (typeof v === 'string' && v.trim() ? v.trim() : fb);
+  const heroEyebrow = pickStr(sc?.heroEyebrow, 'ميسر للتطوير العقاري');
+  const heroTitleLine1 = pickStr(sc?.heroTitleLine1, 'مجتمعات سكنية مستقلة');
+  const heroTitleLine2 = pickStr(sc?.heroTitleLine2, 'بالمنطقة الشرقية');
+  const heroCtaPrimary = pickStr(sc?.heroCtaPrimary, 'استكشف مشاريعنا ←');
+  const heroCtaSecondary = pickStr(sc?.heroCtaSecondary, 'احجز معاينة');
 
   return (
     <section
@@ -127,7 +151,7 @@ export default function Hero({ settings = null }) {
               }`}
             >
               <span className="inline-block w-[8px] h-[8px] bg-[#c9ab68] shrink-0" />
-              <span>ميسر للتطوير العقاري</span>
+              <span>{heroEyebrow}</span>
             </div>
 
             {/* Two-Line H1 */}
@@ -136,9 +160,9 @@ export default function Hero({ settings = null }) {
                 mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[26px]'
               }`}
             >
-              مجتمعات سكنية مستقلة
+              {heroTitleLine1}
               <br />
-              بالمنطقة الشرقية
+              {heroTitleLine2}
             </h1>
 
             {/* Subline */}
@@ -160,13 +184,13 @@ export default function Hero({ settings = null }) {
                 to="/projects"
                 className="px-6 py-3 rounded-[6px] bg-[#0d3a2c] border border-[#c9ab68]/75 hover:border-[#c9ab68] text-[#F8F7F4] text-sm font-bold inline-flex items-center gap-2 group transition-all duration-300 hover:-translate-y-[2px] motion-reduce:transform-none"
               >
-                استكشف مشاريعنا ←
+                {heroCtaPrimary}
               </Link>
               <Link
                 to="/contact"
                 className="px-6 py-3 rounded-[6px] bg-[#c9ab68] hover:bg-[#d5b978] border border-[#c9ab68] text-[#06261c] text-sm font-bold transition-all duration-300 hover:-translate-y-[2px] motion-reduce:transform-none"
               >
-                احجز معاينة
+                {heroCtaSecondary}
               </Link>
             </div>
 

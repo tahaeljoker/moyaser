@@ -3,7 +3,7 @@ import { Phone, MessageCircle, MapPin, Clock, Send, CheckCircle2, AlertCircle } 
 import Navbar from '../components/layout/Navbar.jsx';
 import Footer from '../components/layout/Footer.jsx';
 import FloatingWhatsApp from '../components/ui/FloatingWhatsApp.jsx';
-import { createLead } from '../services/api.js';
+import { createLead, fetchSiteSettings } from '../services/api.js';
 import { brand } from '../data/projectData.js';
 
 export default function ContactPage() {
@@ -17,12 +17,21 @@ export default function ContactPage() {
   const [loading, setLoading] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [settings, setSettings] = useState(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setMounted(true));
+    fetchSiteSettings().then((r) => r?.data && setSettings(r.data)).catch(() => { });
     return () => cancelAnimationFrame(id);
   }, []);
+
+  const cp = settings?.siteContent?.contactPage;
+  const pageTitle = typeof cp?.title === 'string' && cp.title.trim() ? cp.title.trim() : 'تواصل مع مُيسر';
+  const pageDesc =
+    typeof cp?.desc === 'string' && cp.desc.trim()
+      ? cp.desc.trim()
+      : 'نسعد بالإجابة على استفساراتكم وحجز مواعيد المعاينة الميدانية لمشاريعنا بالدمام والمنطقة الشرقية.';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -90,11 +99,11 @@ export default function ContactPage() {
               className="text-2xl sm:text-3xl lg:text-[44px] lg:whitespace-nowrap font-black font-heading text-white"
               style={{ lineHeight: 1.65 }}
             >
-              تواصل مع مُيسر
+              {pageTitle}
             </h1>
 
             <p className="text-xs sm:text-sm text-stone-200/90 max-w-2xl leading-relaxed">
-              نسعد بالإجابة على استفساراتكم وحجز مواعيد المعاينة الميدانية لمشاريعنا بالدمام والمنطقة الشرقية.
+              {pageDesc}
             </p>
           </div>
         </div>

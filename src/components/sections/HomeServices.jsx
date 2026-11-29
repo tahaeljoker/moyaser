@@ -20,6 +20,18 @@ const SERVICES = [
 ];
 
 export default function HomeServices({ settings = null }) {
+  const rawItems = settings?.siteContent?.homeServicesItems;
+  const validItems = Array.isArray(rawItems)
+    ? rawItems
+        .filter((s) => s && typeof s.title === 'string' && s.title.trim() && typeof s.desc === 'string' && s.desc.trim())
+        .map((s, idx) => ({
+          icon: SERVICES[idx % SERVICES.length].icon,
+          title: s.title.trim(),
+          desc: s.desc.trim(),
+        }))
+    : [];
+  const services = validItems.length > 0 ? validItems : SERVICES;
+
   return (
     <section className="py-20 md:py-28 bg-[#F8F7F4] border-b border-slate-200/80 overflow-hidden" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -49,7 +61,7 @@ export default function HomeServices({ settings = null }) {
 
         {/* 3 Services Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {SERVICES.map((srv, idx) => {
+          {services.map((srv, idx) => {
             const Icon = srv.icon;
             return (
               <div

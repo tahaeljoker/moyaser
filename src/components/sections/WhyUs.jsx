@@ -24,6 +24,18 @@ const PILLARS = [
 ];
 
 export default function WhyUs({ settings = null }) {
+  const rawPillars = settings?.siteContent?.whyUsPillars;
+  const validPillars = Array.isArray(rawPillars)
+    ? rawPillars
+        .filter((p) => p && typeof p.title === 'string' && p.title.trim() && typeof p.desc === 'string' && p.desc.trim())
+        .map((p, idx) => ({
+          icon: PILLARS[idx % PILLARS.length].icon,
+          title: p.title.trim(),
+          desc: p.desc.trim(),
+        }))
+    : [];
+  const pillars = validPillars.length > 0 ? validPillars : PILLARS;
+
   return (
     <section className="py-20 md:py-28 bg-white border-b border-slate-200/80 overflow-hidden" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -43,7 +55,7 @@ export default function WhyUs({ settings = null }) {
 
         {/* 4 Architectural Pillars Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {PILLARS.map((item, idx) => {
+          {pillars.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div

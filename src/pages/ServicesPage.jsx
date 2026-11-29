@@ -47,9 +47,26 @@ export default function ServicesPage() {
     return () => cancelAnimationFrame(id);
   }, []);
 
+  const rawItems = settings?.siteContent?.servicesPageItems;
+  const validItems = Array.isArray(rawItems)
+    ? rawItems
+        .filter((s) => s && typeof s.title === 'string' && s.title.trim() && typeof s.desc === 'string' && s.desc.trim())
+        .map((s, idx) => {
+          const base = servicesList[idx % servicesList.length];
+          return {
+            icon: base.icon,
+            num: servicesList[idx]?.num || String(idx + 1).padStart(2, '0'),
+            title: s.title.trim(),
+            desc: s.desc.trim(),
+            features: servicesList[idx]?.features || [],
+          };
+        })
+    : [];
+  const items = validItems.length > 0 ? validItems : servicesList;
+
   return (
     <div className="min-h-screen bg-[#ece6d6] text-[#0a2e23] flex flex-col font-sans" dir="rtl">
-      <Navbar />
+      <Navbar settings={settings} />
 
       {/* 1. Hero */}
       <section
@@ -84,7 +101,7 @@ export default function ServicesPage() {
       <main className="flex-1 py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 w-full">
         {/* 2. Services Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[28px]">
-          {servicesList.map((srv, idx) => {
+          {items.map((srv, idx) => {
             const Icon = srv.icon;
             return (
               <div

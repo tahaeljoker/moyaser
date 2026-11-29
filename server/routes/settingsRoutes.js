@@ -44,7 +44,7 @@ router.put('/admin/settings', verifyToken, requireRole(['admin', 'editor']), asy
     const {
       projectName, city, heroTitle, heroSubtitle, regaLicense, falLicense,
       whatsappNumber, phoneNumber, mapUrl, aboutText, heroImageUrl, heroVideoUrl,
-      projectTour3dUrl, galleryImages, announcementBar, socialLinks, officeInfo, visibleSections, siteCopy,
+      projectTour3dUrl, galleryImages, announcementBar, socialLinks, officeInfo, visibleSections, siteCopy, siteContent,
     } = req.body;
 
     const updates = {};
@@ -66,6 +66,9 @@ router.put('/admin/settings', verifyToken, requireRole(['admin', 'editor']), asy
     if (socialLinks && typeof socialLinks === 'object') updates.socialLinks = socialLinks;
     if (officeInfo && typeof officeInfo === 'object') updates.officeInfo = officeInfo;
     if (visibleSections && typeof visibleSections === 'object') updates.visibleSections = visibleSections;
+    if (siteContent && typeof siteContent === 'object' && !Array.isArray(siteContent)) {
+      updates.siteContent = siteContent;
+    }
     if (siteCopy !== undefined) {
       if (!siteCopy || typeof siteCopy !== 'object' || Array.isArray(siteCopy)) {
         return res.status(400).json({ success: false, message: 'الحقل siteCopy يجب أن يكون كائناً صالحاً.' });
