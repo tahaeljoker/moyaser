@@ -77,7 +77,9 @@ export default function AdminSidebar({
         <div>
           <div className="h-16 px-5 border-b border-slate-100 flex items-center justify-between">
             <Link to="/admin" className="flex items-center gap-2.5">
-              <img src={brand.logo} alt={brand.developer} className="h-8 w-auto object-contain" />
+              <div className="p-1.5 rounded-lg bg-[#f3ead7] inline-flex items-center justify-center shrink-0">
+                <img src={brand.logo} alt={brand.developer} className="h-8 w-auto object-contain" />
+              </div>
               <div className="text-right">
                 <span className="text-xs font-bold font-heading text-slate-900 block leading-tight">{brand.developer}</span>
                 <span className="text-[10px] text-slate-500 font-medium block">لوحة التحكم</span>

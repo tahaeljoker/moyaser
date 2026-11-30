@@ -47,7 +47,7 @@ export default function AdminLogin() {
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <div className="flex justify-center mb-4">
           {!logoError ? (
-            <div className="p-2.5 rounded-xl bg-white border border-slate-200 shadow-xs inline-flex items-center justify-center">
+            <div className="p-2.5 rounded-xl bg-[#f3ead7] shadow-xs inline-flex items-center justify-center">
               <img
                 src={brand.logo}
                 alt={brand.developer}

@@ -27,7 +27,8 @@ export default function Navbar({ settings = null }) {
         .map((l) => ({ label: l.label.trim(), to: l.to.trim() }))
     : [];
   const activeNavItems = validLinks.length > 0 ? validLinks : navItems;
-  const logoSrc = typeof sc?.logoPath === 'string' && sc.logoPath.trim() ? sc.logoPath.trim() : brand.logo;
+  const rawLogoPath = typeof sc?.logoPath === 'string' ? sc.logoPath.trim() : '';
+  const logoSrc = rawLogoPath && rawLogoPath !== '/brand/brand-logo.png' ? rawLogoPath : brand.logo;
 
   const activeIdx = activeNavItems.findIndex((item) =>
     item.to === '/' ? pathname === '/' : pathname === item.to || pathname.startsWith(`${item.to}/`)
@@ -65,7 +66,7 @@ export default function Navbar({ settings = null }) {
       <div aria-hidden="true" className="h-[90px] sm:h-[114px] w-full shrink-0 bg-[#0a2e23]" />
       <header className="fixed top-0 left-0 right-0 z-40 bg-[#0a2e23]" dir="rtl">
         <div
-          className={`pointer-events-auto mt-[10px] mx-[10px] sm:mt-[18px] sm:mx-[60px] h-20 sm:h-24 px-4 sm:px-[36px] rounded-[24px] bg-[rgba(255,255,255,0.97)] backdrop-blur-md text-[#0a2e23] flex items-center justify-between transition-shadow duration-500 motion-reduce:transition-none ${
+          className={`pointer-events-auto mt-[10px] mx-[10px] sm:mt-[18px] sm:mx-[60px] h-20 sm:h-24 px-4 sm:px-[36px] rounded-[24px] bg-[#f3ead7] backdrop-blur-md text-[#0a2e23] flex items-center justify-between transition-shadow duration-500 motion-reduce:transition-none ${
             scrolled ? 'shadow-[0_10px_30px_rgba(0,0,0,0.25)]' : 'shadow-none'
           }`}
         >

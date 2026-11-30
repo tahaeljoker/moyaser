@@ -17,7 +17,7 @@ export default function Footer({ settings = null }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-white/10">
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center">
-              <div className="bg-white/95 p-2 rounded-xl inline-flex items-center justify-center shadow-xs">
+              <div className="bg-[#f3ead7] p-2 rounded-xl inline-flex items-center justify-center shadow-xs">
                 <img src={brand.logo} alt={brand.developer} className="h-10 w-auto object-contain" />
               </div>
             </div>

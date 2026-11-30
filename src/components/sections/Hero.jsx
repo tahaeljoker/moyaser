@@ -207,7 +207,7 @@ export default function Hero({ settings = null }) {
           {/* Left Column (RTL second): Logo Card */}
           <div className="e6-logo-col flex flex-col items-center justify-center w-full">
             <div
-              className={`e6-anim e6-ease w-[340px] max-w-full h-[380px] rounded-[14px] bg-[#fbf9f3] shadow-[0_32px_70px_-15px_rgba(2,15,10,0.68)] flex items-center justify-center p-8 transition-all duration-[900ms] delay-200 ${
+              className={`e6-anim e6-ease w-[340px] max-w-full h-[380px] rounded-[14px] bg-[#f3ead7] shadow-[0_32px_70px_-15px_rgba(2,15,10,0.68)] flex items-center justify-center p-8 transition-all duration-[900ms] delay-200 ${
                 mounted ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-[40px]'
               }`}
             >
