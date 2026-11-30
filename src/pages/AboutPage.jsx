@@ -108,7 +108,7 @@ export default function AboutPage() {
                 <div className="relative z-10 h-full flex items-center justify-center p-4">
                   <div className="w-[220px] h-[240px] sm:w-[240px] sm:h-[260px] bg-[#fbf9f3] rounded-[14px] px-8 py-6 shadow-[0_24px_60px_-15px_rgba(2,15,10,0.6)] border border-[#c9ab68]/35 flex items-center justify-center">
                     <img
-                      src={brand.logo}
+                      src="/brand/brand-logo-beige.png"
                       alt={brand.developer}
                       className="h-[170px] sm:h-[190px] w-auto max-w-[160px] object-contain mx-auto"
                     />

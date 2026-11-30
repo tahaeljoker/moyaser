@@ -213,7 +213,7 @@ export default function Hero({ settings = null }) {
             >
               {!logoError ? (
                 <img
-                  src={brand.logo}
+                  src="/brand/brand-logo-beige.png"
                   alt={brand.developer}
                   className="w-[250px] max-w-full h-auto object-contain"
                   onError={() => setLogoError(true)}
