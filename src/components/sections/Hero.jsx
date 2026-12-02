@@ -28,7 +28,7 @@ export default function Hero({ settings = null }) {
         viewBox="0 0 431 549"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="pointer-events-none select-none absolute -bottom-16 -right-12 sm:-bottom-24 sm:-right-16 w-[340px] sm:w-[460px] lg:w-[540px] h-auto z-0"
+        className="pointer-events-none select-none absolute -bottom-14 -right-8 sm:-bottom-20 sm:-right-10 lg:-bottom-24 lg:-right-12 w-[185px] sm:w-[250px] lg:w-[295px] h-auto z-0"
       >
         {/* Outer Frame */}
         <path

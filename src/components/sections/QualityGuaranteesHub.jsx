@@ -27,7 +27,7 @@ export default function QualityGuaranteesHub({ visibleSections: vs }) {
             بناء مستدام وضمانات موثقة تحمي استثمارك
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-2">
-            مواصفات هندسية مطابقة لكود البناء السعودي مع تغطية تأمينية وضمانات تمتد حتى 25 سنة.
+            مواصفات هندسية مطابقة لكود البناء السعودي ومعايير الجودة المعتمدة.
           </p>
         </div>
 

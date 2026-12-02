@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, ArrowLeft, CheckCircle2, ShieldCheck, Layers, Maximize2 } from 'lucide-react';
+import { MapPin, ArrowLeft, Layers } from 'lucide-react';
 
 const MEDIA_VIEWS = [
   { label: 'الواجهة الخارجية', url: '/images/shamkha/hero-exterior.webp' },
@@ -17,6 +17,7 @@ const SPECS = [
 
 export default function FeaturedShamkha({ settings = null }) {
   const [activeMedia, setActiveMedia] = useState(0);
+  const [paused, setPaused] = useState(false);
   const fp = settings?.siteContent?.featuredProject;
   const pickStr = (v, fb) => (typeof v === 'string' && v.trim() ? v.trim() : fb);
 
@@ -30,77 +31,95 @@ export default function FeaturedShamkha({ settings = null }) {
 
   const validSpecs = Array.isArray(fp?.specs)
     ? fp.specs
-        .filter((s) => s && typeof s.label === 'string' && s.label.trim() && typeof s.value === 'string' && s.value.trim())
-        .map((s) => ({ label: s.label.trim(), value: s.value.trim() }))
+      .filter((s) => s && typeof s.label === 'string' && s.label.trim() && typeof s.value === 'string' && s.value.trim())
+      .map((s) => ({ label: s.label.trim(), value: s.value.trim() }))
     : [];
   const specs = validSpecs.length > 0 ? validSpecs : SPECS;
 
   const validMedia = Array.isArray(fp?.media)
     ? fp.media
-        .filter((m) => m && typeof m.label === 'string' && m.label.trim() && typeof m.url === 'string' && m.url.trim())
-        .map((m) => ({ label: m.label.trim(), url: m.url.trim() }))
+      .filter((m) => m && typeof m.label === 'string' && m.label.trim() && typeof m.url === 'string' && m.url.trim())
+      .map((m) => ({ label: m.label.trim(), url: m.url.trim() }))
     : [];
   const mediaViews = validMedia.length > 0 ? validMedia : MEDIA_VIEWS;
-  const currentMedia = mediaViews[activeMedia] || mediaViews[0];
+
+  useEffect(() => {
+    if (paused || mediaViews.length <= 1) return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+    const timer = setInterval(() => {
+      setActiveMedia((prev) => (prev + 1) % mediaViews.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [paused, mediaViews.length]);
 
   return (
-    <section className="py-20 md:py-28 bg-white border-b border-slate-200/80 overflow-hidden" dir="rtl">
+    <section className="py-20 md:py-28 bg-maysar-cream border-b border-[#c4a46a]/25 overflow-hidden" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-bold text-[#0A2E23]">
-              <Layers className="w-3.5 h-3.5 text-[#0A2E23]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-sand border border-[#c4a46a]/40 text-xs font-bold text-maysar-green">
+              <Layers className="w-3.5 h-3.5 text-maysar-gold" />
               <span>{badge}</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black font-heading text-slate-900 leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold font-display text-maysar-green leading-tight">
               {title}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-maysar-deep/80 leading-relaxed">
               {description}
             </p>
           </div>
 
           <Link
             to="/projects/shamkha"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 hover:border-[#0A2E23] text-[#0A2E23] text-xs font-bold transition duration-300 hover:bg-[#F8F7F4] self-start md:self-auto whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#c4a46a]/60 hover:border-maysar-green text-maysar-green text-xs font-bold transition duration-300 hover:bg-maysar-sand self-start md:self-auto whitespace-nowrap shrink-0"
           >
             <span>{ctaLabel}</span>
             <ArrowLeft className="w-4 h-4" />
           </Link>
         </div>
 
-        {/* Architectural Showcase Card */}
-        <div className="rounded-3xl bg-[#F8F7F4] border border-slate-200/90 overflow-hidden shadow-xs">
+        {/* Architectural Zigzag Showcase + Gallery Crossfade */}
+        <div className="rounded-3xl bg-maysar-sand border border-[#c4a46a]/30 overflow-hidden shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* Visual Media Column */}
-            <div className="lg:col-span-7 relative min-h-[320px] sm:min-h-[420px] bg-slate-950 overflow-hidden group">
-              <img
-                src={currentMedia.url}
-                alt={title}
-                className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
+            {/* Visual Crossfade Column */}
+            <div
+              className="lg:col-span-7 relative min-h-[340px] sm:min-h-[440px] bg-maysar-deep overflow-hidden"
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+            >
+              {mediaViews.map((view, idx) => (
+                <img
+                  key={view.url || idx}
+                  src={view.url}
+                  alt={`${title} — ${view.label}`}
+                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${idx === activeMedia ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                    }`}
+                />
+              ))}
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-maysar-deep/75 via-transparent to-transparent pointer-events-none" />
 
               {/* Status Badge */}
-              <div className="absolute top-4 right-4 z-10">
-                <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0A2E23]/90 text-[#C8A96A] border border-[#C8A96A]/30 backdrop-blur-md shadow-xs">
+              <div className="absolute top-4 right-4 z-20">
+                <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-maysar-green/95 text-maysar-gold border border-[#c4a46a]/40 backdrop-blur-md shadow-xs">
                   متاح للحجز
                 </span>
               </div>
 
               {/* Media Thumbnails Switcher */}
-              <div className="absolute bottom-4 right-4 left-4 z-10 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+              <div className="absolute bottom-4 right-4 left-4 z-20 flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {mediaViews.map((view, idx) => (
                     <button
                       key={idx}
+                      type="button"
                       onClick={() => setActiveMedia(idx)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition backdrop-blur-md ${
-                        activeMedia === idx
-                          ? 'bg-[#C8A96A] text-[#061F17] shadow-sm'
-                          : 'bg-black/60 text-white hover:bg-black/80'
-                      }`}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition backdrop-blur-md ${activeMedia === idx
+                          ? 'bg-maysar-gold text-maysar-deep shadow-sm'
+                          : 'bg-maysar-deep/75 text-maysar-cream hover:bg-maysar-deep'
+                        }`}
                     >
                       {view.label}
                     </button>
@@ -110,27 +129,27 @@ export default function FeaturedShamkha({ settings = null }) {
             </div>
 
             {/* Editorial Content & Specs Column */}
-            <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-white">
+            <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-white/80">
               <div className="space-y-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                  <MapPin className="w-4 h-4 text-[#0A2E23]" />
+                <div className="flex items-center gap-2 text-xs font-semibold text-maysar-deep/70">
+                  <MapPin className="w-4 h-4 text-maysar-green" />
                   <span>الدمام — حي حديقة الأثير</span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-black font-heading text-slate-900 leading-tight">
+                <h3 className="text-xl sm:text-2xl font-semibold font-display text-maysar-green leading-tight">
                   خصوصية فيلا منفصلة بتصميم تاون هاوس ذكي
                 </h3>
 
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-maysar-deep/80 leading-relaxed font-normal">
                   تتميز كل وحدة بمدخل وكراج سيارة خاص، وعدادات مياه وكهرباء مستقلة، وتأسيس مصعد لجميع النماذج العلوية، مع عوازل حرارية ومائية معتمدة.
                 </p>
 
                 {/* Key Spec Grid */}
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   {specs.map((item, i) => (
-                    <div key={i} className="p-3 rounded-xl bg-[#F8F7F4] border border-slate-200/80">
-                      <span className="text-[10px] text-slate-500 block font-medium">{item.label}</span>
-                      <span className="text-xs sm:text-sm font-bold text-slate-900 font-heading tabular-nums mt-0.5 block">
+                    <div key={i} className="p-3 rounded-xl bg-maysar-cream border border-[#c4a46a]/30">
+                      <span className="text-[10px] text-maysar-deep/65 block font-medium">{item.label}</span>
+                      <span className="text-xs sm:text-sm font-bold text-maysar-green font-display tabular-nums mt-0.5 block">
                         {item.value}
                       </span>
                     </div>
@@ -139,15 +158,15 @@ export default function FeaturedShamkha({ settings = null }) {
               </div>
 
               {/* Bottom Actions */}
-              <div className="pt-6 border-t border-slate-100 flex items-center justify-between gap-4">
+              <div className="pt-6 border-t border-[#c4a46a]/25 flex items-center justify-between gap-4">
                 <div>
-                  <span className="text-[10px] text-slate-400 block font-semibold">حالة الحجز</span>
-                  <span className="text-xs sm:text-sm font-bold text-slate-800">تواصل لمعرفة السعر</span>
+                  <span className="text-[10px] text-maysar-deep/60 block font-semibold">حالة الحجز</span>
+                  <span className="text-xs sm:text-sm font-bold text-maysar-green">تواصل لمعرفة السعر</span>
                 </div>
 
                 <Link
                   to="/projects/shamkha"
-                  className="px-5 py-2.5 rounded-xl bg-[#0A2E23] hover:bg-[#0E3F30] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
+                  className="px-5 py-2.5 rounded-xl bg-maysar-green hover:bg-maysar-deep text-maysar-cream text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
                 >
                   <span>استكشف النماذج والوحدات</span>
                   <ArrowLeft className="w-3.5 h-3.5" />
