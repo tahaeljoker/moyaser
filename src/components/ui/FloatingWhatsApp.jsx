@@ -21,10 +21,10 @@ export default function FloatingWhatsApp({ whatsappNumber = null, projectName = 
         target="_blank"
         rel="noopener noreferrer"
         aria-label="تواصل معنا عبر واتساب"
-        className="group flex items-center gap-2.5 p-2.5 sm:px-4 sm:py-3 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+        className="group flex items-center gap-2.5 p-2.5 sm:px-4 sm:py-3 rounded-full bg-maysar-green hover:bg-maysar-deep text-maysar-cream border border-maysar-cream/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none"
       >
         <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-        <span className="text-xs font-bold font-heading hidden sm:inline whitespace-nowrap">
+        <span className="text-xs font-semibold font-display hidden sm:inline whitespace-nowrap">
           محادثة واتساب
         </span>
       </a>

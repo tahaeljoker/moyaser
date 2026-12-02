@@ -1,3 +1,5 @@
+import Reveal from '../ui/Reveal.jsx';
+
 export default function HomeStatsBand({
   projectsCount = null,
   unitsCount = null,
@@ -21,7 +23,7 @@ export default function HomeStatsBand({
 
   return (
     <section className="py-12 md:py-16 bg-maysar-sand border-y border-[#c4a46a]/30" dir="rtl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {stats.map((stat) => (
             <div
@@ -37,7 +39,7 @@ export default function HomeStatsBand({
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

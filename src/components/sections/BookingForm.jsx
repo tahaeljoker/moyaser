@@ -91,57 +91,55 @@ export default function BookingForm({
   return (
     <section
       id="booking-section"
-      className="py-20 relative overflow-hidden rounded-[14px]"
-      style={{ background: 'linear-gradient(135deg, #0b3a2c 0%, #06261c 100%)' }}
+      className="py-10 sm:py-14 relative overflow-hidden rounded-3xl bg-maysar-cream border border-[#c4a46a]/30 shadow-xs"
       dir="rtl"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(#c9ab68_1px,transparent_1px)] [background-size:18px_18px] opacity-15 pointer-events-none" />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-[#c9ab68] font-bold tracking-wider text-xs uppercase bg-[#c9ab68]/10 px-3 py-1 rounded-full border border-[#c9ab68]/30">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="text-maysar-green font-bold tracking-wider text-xs bg-maysar-sand px-3.5 py-1.5 rounded-full border border-[#c4a46a]/40 inline-block">
             خطوة نحو الاستقرار
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#f4efe2] mt-3 font-heading">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-maysar-green mt-3 font-display">
             {projectName?.trim()
               ? `احجز استشارتك أو وحدتك في ${projectName.trim()}`
               : 'احجز استشارتك أو وحدتك في تاون هاوس الشامخة'}
           </h2>
-          <p className="text-stone-300 mt-2 text-xs sm:text-sm">
+          <p className="text-maysar-deep/75 mt-2 text-xs sm:text-sm">
             فريق مُيسّر للتطوير العقاري مستعد لتسهيل إجراءات التملك والتمويل البنكي المتوافق مع الشريعة.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-[#06261c]/75 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-md space-y-6">
+        <form onSubmit={handleSubmit} className="bg-maysar-sand/60 border border-[#c4a46a]/25 rounded-3xl p-6 sm:p-10 space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-bold text-stone-200 mb-2">الاسم الثلاثي الكريم *</label>
+              <label className="block text-xs font-bold text-maysar-deep mb-2">الاسم الثلاثي الكريم *</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="مثال: محمد بن سعد القحطاني"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#06261c]/80 border border-white/15 text-white placeholder-stone-400 text-xs focus:outline-none focus:border-[#c9ab68]"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-maysar-deep/15 text-maysar-deep placeholder-maysar-deep/40 text-xs focus:outline-none focus:border-maysar-green"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-stone-200 mb-2">رقم الجوال (واتساب) *</label>
+              <label className="block text-xs font-bold text-maysar-deep mb-2">رقم الجوال (واتساب) *</label>
               <PhoneInputWithCountry
                 value={phone}
                 onChange={setPhone}
                 required
-                className="bg-[#06261c]/80 border-white/15 text-stone-100"
+                className="border-maysar-deep/15"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-bold text-stone-200 mb-2">الوحدة أو النموذج المرغوب</label>
+              <label className="block text-xs font-bold text-maysar-deep mb-2">الوحدة أو النموذج المرغوب</label>
               <select
                 value={selectedOption}
                 onChange={(e) => setSelectedOption(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#06261c]/80 border border-white/15 text-stone-200 text-xs focus:outline-none focus:border-[#c9ab68]"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-maysar-deep/15 text-maysar-deep text-xs focus:outline-none focus:border-maysar-green"
               >
                 <option value="">استشارة عامة لكافة النماذج المتاحة</option>
                 {unitOptions.map(([value, label]) => (
@@ -152,17 +150,18 @@ export default function BookingForm({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-stone-200 mb-2">الوقت المفضل للتواصل</label>
+              <label className="block text-xs font-bold text-maysar-deep mb-2">الوقت المفضل للتواصل</label>
               <div className="grid grid-cols-3 gap-2">
                 {['صباحاً (9 - 12)', 'ظهراً (1 - 4)', 'عصراً (4 - 9)'].map((time) => (
                   <button
                     key={time}
                     type="button"
                     onClick={() => setPreferredTime(time.split(' ')[0])}
-                    className={`py-2 px-1 text-center rounded-xl text-xs font-medium border transition ${preferredTime === time.split(' ')[0]
-                        ? 'bg-[#c9ab68] text-[#06261c] border-[#c9ab68] font-bold'
-                        : 'bg-[#06261c]/50 text-stone-300 border-white/15 hover:text-white'
-                      }`}
+                    className={`py-2 px-1 text-center rounded-xl text-xs font-medium border transition ${
+                      preferredTime === time.split(' ')[0]
+                        ? 'bg-maysar-green text-maysar-cream border-maysar-green font-bold'
+                        : 'bg-white text-maysar-deep/80 border-maysar-deep/15 hover:border-maysar-green/40'
+                    }`}
                   >
                     {time.split(' ')[0]}
                   </button>
@@ -172,7 +171,7 @@ export default function BookingForm({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-200 mb-2">آلية الشراء المفضلة</label>
+            <label className="block text-xs font-bold text-maysar-deep mb-2">آلية الشراء المفضلة</label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
                 'تمويل بنكي مدعوم',
@@ -180,10 +179,11 @@ export default function BookingForm({
               ].map((opt) => (
                 <label
                   key={opt}
-                  className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer text-xs transition ${payment === opt
-                      ? 'bg-[#c9ab68]/20 border-[#c9ab68] text-[#f4efe2] font-bold'
-                      : 'bg-[#06261c]/50 border-white/15 text-stone-300 hover:text-white'
-                    }`}
+                  className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer text-xs transition ${
+                    payment === opt
+                      ? 'bg-maysar-green text-maysar-cream border-maysar-green font-bold'
+                      : 'bg-white border-maysar-deep/15 text-maysar-deep/80 hover:border-maysar-green/40'
+                  }`}
                 >
                   <input
                     type="radio"
@@ -191,7 +191,7 @@ export default function BookingForm({
                     value={opt}
                     checked={payment === opt}
                     onChange={(e) => setPayment(e.target.value)}
-                    className="text-[#c9ab68] focus:ring-0"
+                    className="accent-[#243126] focus:ring-0"
                   />
                   <span>{opt}</span>
                 </label>
@@ -200,29 +200,29 @@ export default function BookingForm({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-200 mb-2">ملاحظات أو استفسارات إضافية</label>
+            <label className="block text-xs font-bold text-maysar-deep mb-2">ملاحظات أو استفسارات إضافية</label>
             <textarea
               rows="3"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="هل لديك بنك مفضل، أو تفاصيل خاصة بتمويل سكني؟"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#06261c]/80 border border-white/15 text-white placeholder-stone-400 text-xs focus:outline-none focus:border-[#c9ab68] resize-none"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-maysar-deep/15 text-maysar-deep placeholder-maysar-deep/40 text-xs focus:outline-none focus:border-maysar-green resize-none"
             />
           </div>
 
-                            <p role='alert' className="text-amber-300 text-xs">
-                              {notice}
-                            </p>
+          <p role="alert" className="text-red-700 text-xs font-medium">
+            {notice}
+          </p>
 
-<div className="pt-2">
+          <div className="pt-2">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 px-6 rounded-xl bg-[#c9ab68] hover:bg-[#d5b978] text-[#06261c] font-bold text-sm shadow-lg transition disabled:opacity-60"
+              className="w-full py-3.5 px-6 rounded-xl bg-maysar-green hover:bg-maysar-deep text-maysar-cream font-bold text-sm shadow-xs transition disabled:opacity-60"
             >
               {isSubmitting ? 'جاري إرسال الطلب...' : 'تأكيد إرسال الطلب وحجز موعد استشارة'}
             </button>
-            <p className="text-center text-[11px] text-stone-300 mt-3">
+            <p className="text-center text-[11px] text-maysar-deep/65 mt-3">
               معلوماتك محمية ومشفرة وفق أعلى معايير الخصوصية السعودية.
             </p>
           </div>

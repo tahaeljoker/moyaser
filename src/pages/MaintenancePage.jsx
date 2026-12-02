@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Wrench, Search, Upload, Trash2, Send, CheckCircle2, AlertCircle, Calendar, FileText } from 'lucide-react';
 import Navbar from '../components/layout/Navbar.jsx';
 import Footer from '../components/layout/Footer.jsx';
 import FloatingWhatsApp from '../components/ui/FloatingWhatsApp.jsx';
+import Reveal from '../components/ui/Reveal.jsx';
+import PageHero from '../components/sections/PageHero.jsx';
 
 const envUrl = import.meta.env.VITE_API_BASE_URL;
 const API_BASE_URL = (import.meta.env.PROD && (!envUrl || envUrl.includes('localhost'))) ? '/api' : (envUrl || '/api');
@@ -16,7 +18,6 @@ const STATUS_LABELS = {
 };
 
 export default function MaintenancePage() {
-  const [mounted, setMounted] = useState(false);
   const [form, setForm] = useState({ unitNumber: '', customerName: '', customerPhone: '', description: '' });
   const [attachments, setAttachments] = useState([]);
   const [uploading, setUploading] = useState(false);
@@ -32,11 +33,6 @@ export default function MaintenancePage() {
 
   const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
   const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
 
   const handleFileUpload = async (e) => {
     const files = Array.from(e.target.files || []);
@@ -124,169 +120,189 @@ export default function MaintenancePage() {
     }
   };
 
-  const inputClass = 'w-full px-4 py-2.5 rounded-xl bg-white border border-[#e3dbc6] focus:border-[#0a2e23] focus:outline-hidden';
+  const inputClass = 'w-full px-4 py-2.5 rounded-xl bg-white border border-[#c4a46a]/35 focus:border-maysar-green focus:outline-hidden text-maysar-deep';
 
   return (
-    <div className="min-h-screen bg-[#ece6d6] text-[#0a2e23] flex flex-col font-sans" dir="rtl">
+    <div className="min-h-screen bg-maysar-cream text-maysar-deep flex flex-col font-sans" dir="rtl">
       <Navbar />
 
-      <section className="relative text-white pt-8 pb-10 sm:pt-10 sm:pb-12 overflow-hidden" style={{ background: 'linear-gradient(135deg, #0b3a2c 0%, #06261c 100%)' }}>
-        <div className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-          <div className="max-w-4xl space-y-2.5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#c9ab68]/40 text-xs font-bold text-[#c9ab68] backdrop-blur-md">
-              <Wrench className="w-3.5 h-3.5 text-[#c9ab68]" />
-              <span>خدمات ما بعد البيع</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-[44px] font-black font-heading text-white" style={{ lineHeight: 1.65 }}>
-              طلبات الصيانة والمتابعة
-            </h1>
-            <p className="text-xs sm:text-sm text-stone-200/90 max-w-2xl leading-relaxed">
-              خدمة مخصصة لملاك الوحدات لرفع طلبات الصيانة الدورية أو الطارئة ومتابعة حالة التنفيذ وموعد الزيارة.
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* 1. Hero (Centered Dark Green Band matching Home Hero) */}
+      <PageHero
+        eyebrow="خدمات ما بعد البيع"
+        icon={Wrench}
+        titleLine1="طلبات الصيانة"
+        titleLine2="والمتابعة"
+        subtitle="خدمة مخصصة لملاك الوحدات لرفع طلبات الصيانة الدورية أو الطارئة ومتابعة حالة التنفيذ وموعد الزيارة."
+      />
 
-      <main className="flex-1 py-12 sm:py-16 pb-24 sm:pb-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
-        <div className="bg-[#fbf9f3] p-6 sm:p-8 rounded-[14px] border border-[#e3dbc6] border-t-[4px] border-t-[#c9ab68] shadow-[0_20px_50px_-15px_rgba(6,38,28,0.16)]">
-          <h2 className="text-xl sm:text-2xl font-black font-heading text-[#0a2e23] mb-1.5" style={{ lineHeight: 1.7 }}>
-            رفع طلب صيانة جديد
-          </h2>
-          <p className="text-xs text-slate-600 mb-6">يرجى تعبئة بيانات الوحدة ووصف الملاحظة بدقة لتسهيل خدمة فريق الصيانة.</p>
-
-          {submitResult && (
-            <div className="p-4 mb-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
-              <div className="flex items-center gap-2 font-bold">
-                <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
-                <span>{submitResult.message || 'تم استلام طلب الصيانة بنجاح.'}</span>
+      <main className="flex-1 w-full">
+        {/* 2. Cream Band: Submit New Maintenance Request */}
+        <section className="py-20 md:py-28 bg-maysar-cream border-b border-[#c4a46a]/25 overflow-hidden">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <Reveal className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-sand border border-[#c4a46a]/40 text-xs font-bold text-maysar-green">
+                <Wrench className="w-3.5 h-3.5 text-maysar-gold" />
+                <span>خدمات ما بعد البيع</span>
               </div>
-              <p className="pr-7">
-                رقم الطلب: <span className="font-mono font-bold select-all" dir="ltr">{submitResult.id}</span>
+              <h2 className="text-2xl sm:text-4xl font-semibold font-display text-maysar-green leading-tight">
+                رفع <span className="text-maysar-gold">طلب صيانة</span> جديد
+              </h2>
+              <p className="text-xs sm:text-sm text-maysar-deep/80 leading-relaxed font-normal">
+                يرجى تعبئة بيانات الوحدة ووصف الملاحظة بدقة لتسهيل خدمة فريق الصيانة.
               </p>
-            </div>
-          )}
+            </Reveal>
 
-          {submitError && (
-            <div className="p-4 mb-5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-rose-700 shrink-0" />
-              <span>{submitError}</span>
-            </div>
-          )}
+            <Reveal delay={100} className="bg-maysar-sand rounded-3xl border border-[#c4a46a]/30 overflow-hidden shadow-xs">
+              <div className="p-7 sm:p-9 lg:p-10 bg-white/80">
+                {submitResult && (
+                  <div className="p-4 mb-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
+                    <div className="flex items-center gap-2 font-bold">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
+                      <span>{submitResult.message || 'تم استلام طلب الصيانة بنجاح.'}</span>
+                    </div>
+                    <p className="pr-7">
+                      رقم الطلب: <span className="font-mono font-bold select-all tabular-nums" dir="ltr">{submitResult.id || '—'}</span>
+                    </p>
+                  </div>
+                )}
 
-          <form onSubmit={handleSubmit} noValidate className="space-y-4 text-xs">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-[#0a2e23] font-bold mb-1.5">رقم الوحدة *</label>
-                <input type="text" required placeholder="مثال: A-101" value={form.unitNumber} onChange={(e) => setForm({ ...form, unitNumber: e.target.value })} className={inputClass} />
+                {submitError && (
+                  <div className="p-4 mb-5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
+                    <AlertCircle className="w-5 h-5 text-rose-700 shrink-0" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
+
+                <form onSubmit={handleSubmit} noValidate className="space-y-4 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-maysar-green font-bold mb-1.5">رقم الوحدة *</label>
+                      <input type="text" required placeholder="مثال: A-101" value={form.unitNumber} onChange={(e) => setForm({ ...form, unitNumber: e.target.value })} className={inputClass} />
+                    </div>
+                    <div>
+                      <label className="block text-maysar-green font-bold mb-1.5">رقم الجوال *</label>
+                      <input type="tel" required placeholder="05XXXXXXXX" dir="ltr" value={form.customerPhone} onChange={(e) => setForm({ ...form, customerPhone: e.target.value })} className={`${inputClass} font-mono text-right tabular-nums`} />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-maysar-green font-bold mb-1.5">الاسم الكامل *</label>
+                    <input type="text" required placeholder="الاسم الثلاثي..." value={form.customerName} onChange={(e) => setForm({ ...form, customerName: e.target.value })} className={inputClass} />
+                  </div>
+
+                  <div>
+                    <label className="block text-maysar-green font-bold mb-1.5">وصف طلب الصيانة *</label>
+                    <textarea rows={4} required placeholder="اشرح المشكلة أو الملاحظة ومكانها داخل الوحدة..." value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className={inputClass} />
+                  </div>
+
+                  <div>
+                    <label className="block text-maysar-green font-bold mb-1.5">مرفقات اختيارية (صور أو ملفات PDF)</label>
+                    {cloudName && uploadPreset ? (
+                      <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-dashed border-[#c4a46a]/50 text-maysar-green font-bold cursor-pointer hover:bg-maysar-cream transition-colors">
+                        <Upload className="w-4 h-4 text-maysar-green" />
+                        <span>{uploading ? 'جاري رفع المرفقات...' : 'اختيار صور أو PDF من الجهاز'}</span>
+                        <input type="file" accept="image/*,.pdf,application/pdf" multiple onChange={handleFileUpload} disabled={uploading} className="hidden" />
+                      </label>
+                    ) : (
+                      <p className="text-[11px] text-maysar-deep/65">خدمة إرفاق الملفات غير متاحة مؤقتاً، ويمكنك إرسال الصور عبر الواتساب بعد إرسال الطلب.</p>
+                    )}
+                    {uploadError && <p className="text-rose-700 mt-1.5">{uploadError}</p>}
+                    {attachments.length > 0 && (
+                      <ul className="mt-3 space-y-1.5">
+                        {attachments.map((url, idx) => (
+                          <li key={url + idx} className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-[#c4a46a]/25">
+                            <a href={url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-maysar-green hover:underline truncate">
+                              <FileText className="w-3.5 h-3.5 shrink-0" />
+                              <span className="truncate">مرفق {idx + 1}</span>
+                            </a>
+                            <button type="button" onClick={() => setAttachments((prev) => prev.filter((_, i) => i !== idx))} className="text-rose-700 hover:text-rose-900 p-1" aria-label="حذف المرفق">
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  <button type="submit" disabled={submitting || uploading} className="w-full py-3.5 rounded-xl bg-maysar-green hover:bg-maysar-deep text-maysar-cream font-bold transition-all duration-300 motion-reduce:transition-none flex items-center justify-center gap-2 shadow-xs disabled:opacity-60">
+                    <Send className="w-4 h-4 text-maysar-gold" />
+                    <span>{submitting ? 'جاري الإرسال...' : 'إرسال طلب الصيانة'}</span>
+                  </button>
+                </form>
               </div>
-              <div>
-                <label className="block text-[#0a2e23] font-bold mb-1.5">رقم الجوال *</label>
-                <input type="tel" required placeholder="05XXXXXXXX" dir="ltr" value={form.customerPhone} onChange={(e) => setForm({ ...form, customerPhone: e.target.value })} className={`${inputClass} font-mono text-right tabular-nums`} />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* 3. Sand Band: Track Maintenance Request */}
+        <section className="py-20 md:py-28 bg-maysar-sand overflow-hidden">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <Reveal className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-cream border border-[#c4a46a]/40 text-xs font-bold text-maysar-green">
+                <Search className="w-3.5 h-3.5 text-maysar-gold" />
+                <span>حالة الطلب</span>
               </div>
-            </div>
+              <h2 className="text-2xl sm:text-4xl font-semibold font-display text-maysar-green leading-tight">
+                متابعة <span className="text-maysar-gold">حالة طلب</span> الصيانة
+              </h2>
+              <p className="text-xs sm:text-sm text-maysar-deep/80 leading-relaxed font-normal">
+                أدخل رقم الوحدة ورقم الجوال المسجل في الطلب للاطلاع على آخر التحديثات.
+              </p>
+            </Reveal>
 
-            <div>
-              <label className="block text-[#0a2e23] font-bold mb-1.5">الاسم الكامل *</label>
-              <input type="text" required placeholder="الاسم الثلاثي..." value={form.customerName} onChange={(e) => setForm({ ...form, customerName: e.target.value })} className={inputClass} />
-            </div>
+            <Reveal delay={100} className="bg-maysar-cream p-7 sm:p-9 rounded-3xl border border-[#c4a46a]/30 shadow-xs">
+              <form onSubmit={handleTrack} noValidate className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end text-xs">
+                <div>
+                  <label className="block text-maysar-green font-bold mb-1.5">رقم الوحدة *</label>
+                  <input type="text" required placeholder="مثال: A-101" value={trackQuery.unitNumber} onChange={(e) => setTrackQuery({ ...trackQuery, unitNumber: e.target.value })} className={inputClass} />
+                </div>
+                <div>
+                  <label className="block text-maysar-green font-bold mb-1.5">رقم الجوال *</label>
+                  <input type="tel" required placeholder="05XXXXXXXX" dir="ltr" value={trackQuery.customerPhone} onChange={(e) => setTrackQuery({ ...trackQuery, customerPhone: e.target.value })} className={`${inputClass} font-mono text-right tabular-nums`} />
+                </div>
+                <button type="submit" disabled={tracking} className="py-2.5 px-5 rounded-xl bg-maysar-green hover:bg-maysar-deep text-maysar-cream font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-60">
+                  <Search className="w-4 h-4 text-maysar-gold" />
+                  <span>{tracking ? 'جاري البحث...' : 'استعلام عن الطلب'}</span>
+                </button>
+              </form>
 
-            <div>
-              <label className="block text-[#0a2e23] font-bold mb-1.5">وصف طلب الصيانة *</label>
-              <textarea rows={4} required placeholder="اشرح المشكلة أو الملاحظة ومكانها داخل الوحدة..." value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className={inputClass} />
-            </div>
-
-            <div>
-              <label className="block text-[#0a2e23] font-bold mb-1.5">مرفقات اختيارية (صور أو ملفات PDF)</label>
-              {cloudName && uploadPreset ? (
-                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-dashed border-[#c9ab68] text-[#0a2e23] font-bold cursor-pointer hover:bg-[#f4efe2] transition-colors">
-                  <Upload className="w-4 h-4 text-[#0b3a2c]" />
-                  <span>{uploading ? 'جاري رفع المرفقات...' : 'اختيار صور أو PDF من الجهاز'}</span>
-                  <input type="file" accept="image/*,.pdf,application/pdf" multiple onChange={handleFileUpload} disabled={uploading} className="hidden" />
-                </label>
-              ) : (
-                <p className="text-[11px] text-slate-500">خدمة إرفاق الملفات غير متاحة مؤقتاً، ويمكنك إرسال الصور عبر الواتساب بعد إرسال الطلب.</p>
-              )}
-              {uploadError && <p className="text-rose-700 mt-1.5">{uploadError}</p>}
-              {attachments.length > 0 && (
-                <ul className="mt-3 space-y-1.5">
-                  {attachments.map((url, idx) => (
-                    <li key={url + idx} className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-[#e3dbc6]">
-                      <a href={url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[#0b3a2c] hover:underline truncate">
-                        <FileText className="w-3.5 h-3.5 shrink-0" />
-                        <span className="truncate">مرفق {idx + 1}</span>
-                      </a>
-                      <button type="button" onClick={() => setAttachments((prev) => prev.filter((_, i) => i !== idx))} className="text-rose-700 hover:text-rose-900 p-1" aria-label="حذف المرفق">
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <button type="submit" disabled={submitting || uploading} className="w-full py-3 rounded-[8px] bg-[#0b3a2c] hover:bg-[#06261c] border border-[#c9ab68]/40 text-white font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-xs disabled:opacity-60">
-              <Send className="w-4 h-4 text-[#c9ab68]" />
-              <span>{submitting ? 'جاري الإرسال...' : 'إرسال طلب الصيانة'}</span>
-            </button>
-          </form>
-        </div>
-
-        <div className="bg-[#fbf9f3] p-6 sm:p-8 rounded-[14px] border border-[#e3dbc6] shadow-[0_12px_32px_-12px_rgba(6,38,28,0.12)]">
-          <h2 className="text-lg sm:text-xl font-black font-heading text-[#0a2e23] mb-1.5" style={{ lineHeight: 1.7 }}>
-            متابعة حالة طلب الصيانة
-          </h2>
-          <p className="text-xs text-slate-600 mb-5">أدخل رقم الوحدة ورقم الجوال المسجل في الطلب للاطلاع على آخر التحديثات.</p>
-
-          <form onSubmit={handleTrack} noValidate className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end text-xs">
-            <div>
-              <label className="block text-[#0a2e23] font-bold mb-1.5">رقم الوحدة *</label>
-              <input type="text" required placeholder="مثال: A-101" value={trackQuery.unitNumber} onChange={(e) => setTrackQuery({ ...trackQuery, unitNumber: e.target.value })} className={inputClass} />
-            </div>
-            <div>
-              <label className="block text-[#0a2e23] font-bold mb-1.5">رقم الجوال *</label>
-              <input type="tel" required placeholder="05XXXXXXXX" dir="ltr" value={trackQuery.customerPhone} onChange={(e) => setTrackQuery({ ...trackQuery, customerPhone: e.target.value })} className={`${inputClass} font-mono text-right tabular-nums`} />
-            </div>
-            <button type="submit" disabled={tracking} className="py-2.5 px-5 rounded-[8px] bg-[#0b3a2c] hover:bg-[#06261c] border border-[#c9ab68]/40 text-white font-bold flex items-center justify-center gap-2 disabled:opacity-60">
-              <Search className="w-4 h-4 text-[#c9ab68]" />
-              <span>{tracking ? 'جاري البحث...' : 'استعلام عن الطلب'}</span>
-            </button>
-          </form>
-
-          {trackError && (
-            <div className="mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-rose-700 shrink-0" />
-              <span>{trackError}</span>
-            </div>
-          )}
-
-          {trackResult && (
-            <div className="mt-5 p-4 rounded-xl bg-white border border-[#e3dbc6] text-xs space-y-2.5">
-              <div className="flex items-center justify-between gap-2 border-b border-[#ece6d6] pb-2">
-                <span className="text-slate-600 font-bold">حالة الطلب:</span>
-                <span className="px-3 py-1 rounded-full bg-[#0b3a2c]/10 text-[#0b3a2c] font-bold">
-                  {STATUS_LABELS[trackResult.status] || trackResult.status}
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-600 font-bold flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#c9ab68]" />
-                  <span>موعد الزيارة:</span>
-                </span>
-                <span className="font-bold text-[#0a2e23]">
-                  {trackResult.appointmentDate
-                    ? new Date(trackResult.appointmentDate).toLocaleString('ar-SA', { dateStyle: 'medium', timeStyle: 'short' })
-                    : 'لم يحدد بعد'}
-                </span>
-              </div>
-              {trackResult.appointmentNotes && (
-                <div className="pt-1 border-t border-[#ece6d6]">
-                  <span className="text-slate-600 font-bold block mb-1">ملاحظات الموعد:</span>
-                  <p className="text-[#0a2e23] leading-relaxed">{trackResult.appointmentNotes}</p>
+              {trackError && (
+                <div className="mt-4 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
+                  <AlertCircle className="w-5 h-5 text-rose-700 shrink-0" />
+                  <span>{trackError}</span>
                 </div>
               )}
-            </div>
-          )}
-        </div>
+
+              {trackResult && (
+                <div className="mt-5 p-5 rounded-2xl bg-white/80 border border-[#c4a46a]/30 text-xs space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#c4a46a]/25 pb-2">
+                    <span className="text-maysar-deep/75 font-bold">حالة الطلب:</span>
+                    <span className="px-3 py-1 rounded-full bg-[#243127] text-maysar-gold border border-[#c4a46a]/35 font-bold">
+                      {STATUS_LABELS[trackResult.status] || trackResult.status || '—'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-maysar-deep/75 font-bold flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-maysar-green" />
+                      <span>موعد الزيارة:</span>
+                    </span>
+                    <span className="font-bold text-maysar-green">
+                      {trackResult.appointmentDate
+                        ? new Date(trackResult.appointmentDate).toLocaleString('ar-SA', { dateStyle: 'medium', timeStyle: 'short' })
+                        : 'لم يحدد بعد'}
+                    </span>
+                  </div>
+                  {trackResult.appointmentNotes && (
+                    <div className="pt-1 border-t border-[#c4a46a]/25">
+                      <span className="text-maysar-deep/75 font-bold block mb-1">ملاحظات الموعد:</span>
+                      <p className="text-maysar-deep leading-relaxed">{trackResult.appointmentNotes}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </Reveal>
+          </div>
+        </section>
       </main>
 
       <Footer />

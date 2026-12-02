@@ -1,4 +1,4 @@
-import { LayoutGrid, Rows3, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 
 const STATUS_OPTIONS = [
   { id: 'all', label: 'كافة الحالات' },
@@ -13,23 +13,22 @@ export default function ProjectsFilterBar({
   activeCity,
   onCityChange,
   cities = [],
-  viewMode,
-  onViewModeChange,
   resultCount = 0,
 }) {
   return (
-    <div className="py-2 space-y-3 border-b border-[#e3dbc6]" dir="rtl">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-3">
+    <div className="py-3 space-y-4 border-b border-[#c4a46a]/25" dir="rtl">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2">
         {/* Status Filter Chips */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full">
           {STATUS_OPTIONS.map((tab) => (
             <button
               key={tab.id}
+              type="button"
               onClick={() => onStatusChange(tab.id)}
-              className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors duration-200 whitespace-nowrap ${
+              className={`px-4 py-2 rounded-full text-xs font-medium border transition-colors duration-200 whitespace-nowrap ${
                 activeStatus === tab.id
-                  ? 'bg-[#0a2e23] border-[#0a2e23] text-white shadow-xs'
-                  : 'bg-[#fbf9f3]/70 border-[#c9bd9c] text-[#0a2e23] hover:bg-[#fbf9f3]'
+                  ? 'bg-maysar-green border-maysar-green text-maysar-cream'
+                  : 'bg-maysar-sand border-[#c4a46a]/35 text-maysar-deep hover:border-maysar-green/40'
               }`}
             >
               {tab.label}
@@ -37,52 +36,28 @@ export default function ProjectsFilterBar({
           ))}
         </div>
 
-        {/* View Switcher and Live Count */}
-        <div className="flex items-center justify-between lg:justify-end gap-3">
-          <span className="text-xs font-bold text-[#0a2e23] tabular-nums">
-            عرض {resultCount} {resultCount === 1 ? 'مشروع' : 'مشاريع'}
+        {/* Live Count */}
+        <div className="flex items-center justify-end">
+          <span className="text-xs font-medium text-maysar-deep/80 tabular-nums">
+            عرض <span className="font-bold text-maysar-green">{resultCount}</span> {resultCount === 1 ? 'مشروع' : 'مشاريع'}
           </span>
-
-          <div className="flex items-center bg-[#fbf9f3] p-1 rounded-full border border-[#c9bd9c]">
-            <button
-              onClick={() => onViewModeChange('editorial')}
-              className={`p-1.5 rounded-full transition-colors duration-200 ${
-                viewMode === 'editorial'
-                  ? 'bg-[#0a2e23] text-white'
-                  : 'text-[#0a2e23]/70 hover:text-[#0a2e23]'
-              }`}
-              title="عرض المخطط التحريري"
-            >
-              <Rows3 className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => onViewModeChange('grid')}
-              className={`p-1.5 rounded-full transition-colors duration-200 ${
-                viewMode === 'grid'
-                  ? 'bg-[#0a2e23] text-white'
-                  : 'text-[#0a2e23]/70 hover:text-[#0a2e23]'
-              }`}
-              title="عرض الشبكة المعمارية"
-            >
-              <LayoutGrid className="w-4 h-4" />
-            </button>
-          </div>
         </div>
       </div>
 
       {/* City Chips Row */}
       {cities.length > 0 && (
-        <div className="flex items-center gap-2 pt-2 pb-2 border-t border-[#e3dbc6]/70 overflow-x-auto">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0a2e23] shrink-0 ml-1">
-            <MapPin className="w-3.5 h-3.5 text-[#0a2e23]" />
+        <div className="flex items-center gap-2 pt-3 pb-2 border-t border-[#c4a46a]/25 overflow-x-auto">
+          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-maysar-deep/80 shrink-0 ml-1">
+            <MapPin className="w-3.5 h-3.5 text-maysar-green" />
             <span>المدينة:</span>
           </div>
           <button
+            type="button"
             onClick={() => onCityChange('all')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors duration-200 whitespace-nowrap ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors duration-200 whitespace-nowrap ${
               activeCity === 'all'
-                ? 'bg-[#0a2e23] border-[#0a2e23] text-white'
-                : 'bg-[#fbf9f3]/70 border-[#c9bd9c] text-[#0a2e23] hover:bg-[#fbf9f3]'
+                ? 'bg-maysar-green border-maysar-green text-maysar-cream'
+                : 'bg-maysar-sand border-[#c4a46a]/35 text-maysar-deep hover:border-maysar-green/40'
             }`}
           >
             كافة المدن
@@ -90,11 +65,12 @@ export default function ProjectsFilterBar({
           {cities.map((city) => (
             <button
               key={city}
+              type="button"
               onClick={() => onCityChange(city)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors duration-200 whitespace-nowrap ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors duration-200 whitespace-nowrap ${
                 activeCity === city
-                  ? 'bg-[#0a2e23] border-[#0a2e23] text-white'
-                  : 'bg-[#fbf9f3]/70 border-[#c9bd9c] text-[#0a2e23] hover:bg-[#fbf9f3]'
+                  ? 'bg-maysar-green border-maysar-green text-maysar-cream'
+                  : 'bg-maysar-sand border-[#c4a46a]/35 text-maysar-deep hover:border-maysar-green/40'
               }`}
             >
               {city}

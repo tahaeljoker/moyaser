@@ -1,4 +1,5 @@
 import { ShieldCheck, FileCheck, Layers, Award } from 'lucide-react';
+import Reveal from '../ui/Reveal.jsx';
 
 const PILLARS = [
   {
@@ -38,7 +39,7 @@ export default function WhyUs({ settings = null }) {
 
   return (
     <section className="py-20 md:py-28 bg-maysar-sand border-b border-[#c4a46a]/25 overflow-hidden" dir="rtl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
         <div className="max-w-2xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-cream border border-[#c4a46a]/40 text-xs font-bold text-maysar-green">
@@ -89,7 +90,7 @@ export default function WhyUs({ settings = null }) {
             />
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

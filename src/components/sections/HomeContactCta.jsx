@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, MessageCircle, ShieldCheck } from 'lucide-react';
+import Reveal from '../ui/Reveal.jsx';
 
 export default function HomeContactCta({ settings }) {
   const cta = settings?.siteContent?.homeContactCta;
@@ -18,7 +19,7 @@ export default function HomeContactCta({ settings }) {
 
   return (
     <section className="py-20 lg:py-24 bg-maysar-sand text-maysar-deep relative overflow-hidden" dir="rtl">
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <Reveal className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-cream border border-[#c4a46a]/45 text-xs font-semibold text-maysar-green">
           <ShieldCheck className="w-4 h-4 text-maysar-gold" />
           <span>استشارات التملك والاستثمار السكني</span>
@@ -54,7 +55,7 @@ export default function HomeContactCta({ settings }) {
             <span>محادثة واتساب مباشرة</span>
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

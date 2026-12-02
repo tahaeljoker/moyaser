@@ -60,13 +60,13 @@ export default function PhoneInputWithCountry({
   };
 
   return (
-    <div className={`flex items-center rounded-xl bg-white border border-slate-200 overflow-hidden focus-within:ring-1 focus-within:ring-emerald-800 focus-within:border-emerald-800 transition ${className}`}>
+    <div className={`flex items-center rounded-xl bg-white border border-maysar-deep/15 overflow-hidden focus-within:ring-1 focus-within:ring-maysar-green focus-within:border-maysar-green transition ${className}`}>
       <select
         value={selectedCode}
         onChange={handleCodeChange}
         disabled={disabled}
         aria-label="مفتاح الدولة"
-        className="px-2.5 py-2 bg-slate-50 border-l border-slate-200 text-slate-700 text-xs font-mono font-bold focus:outline-none cursor-pointer hover:bg-slate-100 transition"
+        className="px-2.5 py-2 bg-maysar-sand/60 border-l border-maysar-deep/15 text-maysar-deep text-xs font-mono font-bold focus:outline-none cursor-pointer hover:bg-maysar-sand transition"
         dir="ltr"
       >
         {countryCodes.map((c) => (
@@ -84,7 +84,7 @@ export default function PhoneInputWithCountry({
         required={required}
         disabled={disabled}
         dir="ltr"
-        className="w-full px-3 py-2 text-xs font-mono text-slate-900 placeholder-slate-400 bg-transparent focus:outline-none"
+        className="w-full px-3 py-2 text-xs font-mono text-maysar-deep placeholder-maysar-deep/40 bg-transparent focus:outline-none"
       />
     </div>
   );
