@@ -15,7 +15,7 @@
 html {
   scroll-behavior: smooth;
   direction: rtl;
-  font-family: 'IBM Plex Sans Arabic', 'Alexandria', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Tajawal', 'IBM Plex Sans Arabic', 'Alexandria', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -27,7 +27,7 @@ body {
 }
 
 h1, h2, h3, h4, .font-heading {
-  font-family: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
+  font-family: 'El Messiri', 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
   letter-spacing: -0.02em;
 }
 

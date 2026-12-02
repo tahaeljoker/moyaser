@@ -136,18 +136,6 @@ export default function FeaturedShamkha({ settings = null }) {
                     </div>
                   ))}
                 </div>
-
-                {/* Guarantees Hallmarks */}
-                <div className="space-y-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0A2E23] shrink-0" />
-                    <span>تأمين شامل 10 سنوات على الهيكل الإنشائي ضد العيوب الخفية</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#0A2E23] shrink-0" />
-                    <span>ضمان 25 سنة على القواطع والتمديدات الكهربائية (شركة الفنار)</span>
-                  </div>
-                </div>
               </div>
 
               {/* Bottom Actions */}

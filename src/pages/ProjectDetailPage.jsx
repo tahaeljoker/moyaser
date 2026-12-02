@@ -24,8 +24,6 @@ const fallbackShamkhaProject = {
   whatsappNumber: '966500550223',
   specs: ['وحدات مستقلة', 'عدادات مستقلة', 'كراج خاص', 'تأسيس مصعد'],
   guarantees: [
-    { title: 'الهيكل الإنشائي', duration: '10 سنوات', details: 'تأمين العيوب الخفية' },
-    { title: 'التمديدات الكهربائية', duration: '25 سنة', details: 'ضمان الفنار' },
     { title: 'التمديدات الصحية', duration: '15 سنة', details: 'ضمان معتمد' },
     { title: 'العوازل المائية والحرارية', duration: '10 سنوات', details: 'ضمان معتمد' },
   ],
