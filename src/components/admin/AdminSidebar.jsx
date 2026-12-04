@@ -44,20 +44,18 @@ export default function AdminSidebar({
       <button
         key={item.id}
         onClick={() => handleNavClick(item.id)}
-        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition ${
-          isActive
-            ? 'bg-emerald-50 text-emerald-900 font-bold border-r-4 border-emerald-800'
-            : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium'
-        }`}
+        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition ${isActive
+          ? 'bg-emerald-50 text-emerald-900 font-bold border-r-4 border-emerald-800'
+          : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium'
+          }`}
       >
         <div className="flex items-center gap-2.5">
           <Icon className={`w-4 h-4 ${isActive ? 'text-emerald-800' : 'text-slate-400'}`} />
           <span>{item.label}</span>
         </div>
         {item.count !== undefined && item.count > 0 && (
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-            isActive ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-600'
-          }`}>
+          <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${isActive ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-600'
+            }`}>
             {item.count}
           </span>
         )}
@@ -71,9 +69,8 @@ export default function AdminSidebar({
         <div onClick={onClose} className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 lg:hidden transition-opacity" aria-hidden="true" />
       )}
 
-      <aside className={`fixed top-0 right-0 h-screen w-64 bg-white border-l border-slate-200 z-50 flex flex-col justify-between transition-transform duration-200 ease-in-out lg:translate-x-0 ${
-        isOpen ? 'translate-x-0' : 'translate-x-full'
-      }`}>
+      <aside className={`fixed top-0 right-0 h-screen w-64 bg-white border-l border-slate-200 z-50 flex flex-col justify-between transition-transform duration-200 ease-in-out lg:translate-x-0 ${isOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}>
         <div>
           <div className="h-16 px-5 border-b border-slate-100 flex items-center justify-between">
             <Link to="/admin" className="flex items-center gap-2.5">

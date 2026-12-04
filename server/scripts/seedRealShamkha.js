@@ -15,7 +15,7 @@ const shamkhaData = {
   description: 'مشروع تاون هاوس الشامخة بالدمام يجمع بين الخصوصية التامة والاستقلالية المعمارية في موقع استراتيجي مطل على حديقة الأثير العامة.',
   city: 'الدمام', district: 'حي حديقة الأثير', status: 'available',
   heroImageUrl: '/images/shamkha/hero-exterior.webp', masterplanUrl: '/images/shamkha/masterplan.webp',
-  contactPhone: '0500550223', whatsappNumber: '966500550223', mapUrl: 'https://maps.google.com/?q=Dammam+Al+Atheer+Park',
+  contactPhone: '0543555223', whatsappNumber: '966543555223', mapUrl: 'https://maps.google.com/?q=Dammam+Al+Atheer+Park',
   regaLicense: '1200028491', valLicense: '',
   specs: ['صك إلكتروني مستقل لكل وحدة سكنية', 'عدادات مياه وكهرباء مستقلة', 'كراج سيارة خاص ومدخل مستقل', 'تأسيس مصعد بجميع النماذج العلوية', 'عزل حراري ومائي معتمد'],
   guarantees: [
@@ -50,7 +50,7 @@ const sampleProjects = [
       name: 'تاون هاوس الرفيعة', slug: 'al-rafeeah', tagline: 'مجتمع تاون هاوس حديث بإطلالات مفتوحة وتشطيبات فاخرة',
       description: 'مشروع تاون هاوس سكني متكامل بمدينة الخبر، يضم وحدات دوبلكس بتصاميم عصرية مستقلة توفر خصوصية استثنائية للعائلة السعودية.',
       city: 'الخبر', district: 'حي الرفيعة', status: 'available', heroImageUrl: '/images/shamkha/hero-exterior.webp',
-      masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0500550223', whatsappNumber: '966500550223',
+      masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0543555223', whatsappNumber: '966543555223',
       mapUrl: 'https://maps.google.com/?q=Al+Khobar+Al+Rafeeah', regaLicense: '1200028491',
       specs: ['صك إلكتروني مستقل لكل وحدة', 'عدادات مياه وكهرباء مستقلة', 'كراج سيارة خاص', 'تأسيس مصاعد راكبة', 'عزل حراري ومائي'],
       guarantees: [{ title: 'الهيكل الإنشائي', duration: '10 سنوات', details: 'تأمين العيوب الخفية' }, { title: 'التمديدات الكهربائية', duration: '25 سنة', details: 'ضمان الفنار' }],
@@ -66,7 +66,7 @@ const sampleProjects = [
       name: 'دوبلكسات النخيل المعمارية', slug: 'al-nakheel', tagline: 'هندسة معمارية مستدامة واستقلالية إنشائية تامة',
       description: 'مشروع سكني نوعي في قلب حي النخيل بالدمام يركز على كفاءة الطاقة والإنارة الطبيعية مع استقلالية تامة في الجدران الإنشائية.',
       city: 'الدمام', district: 'حي النخيل', status: 'under_development', heroImageUrl: '/images/shamkha/interior-1.webp',
-      masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0500550223', whatsappNumber: '966500550223',
+      masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0543555223', whatsappNumber: '966543555223',
       mapUrl: 'https://maps.google.com/?q=Dammam+Al+Nakheel', regaLicense: '1200028491',
       specs: ['استقلالية إنشائية كاملة بدون فواصل مشتركة', 'نوافذ زجاجية مزدوجة عازلة للحرارة', 'صك ملكية إلكتروني مستقل'],
       guarantees: [{ title: 'الهيكل الإنشائي', duration: '10 سنوات', details: 'تأمين العيوب الخفية' }, { title: 'التمديدات والأنابيب', duration: '15 سنة', details: 'ضمان معتمد' }],
@@ -82,7 +82,7 @@ const sampleProjects = [
       name: 'تاون هاوس السروات', slug: 'al-sarawat', tagline: 'فلل وتاون هاوس عائلية مستقلة بصكوك إلكترونية',
       description: 'مجمع سكني مرموق بالقرب من واحة الظهران، يتميز بتصاميم تجمع أصالة الهوية المعمارية مع أحدث حلول الاستدامة وجودة البناء.',
       city: 'الظهران', district: 'حي القصور', status: 'available', heroImageUrl: '/images/shamkha/render-b.webp',
-      masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0500550223', whatsappNumber: '966500550223',
+      masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0543555223', whatsappNumber: '966543555223',
       mapUrl: 'https://maps.google.com/?q=Dhahran+Al+Qusoor', regaLicense: '1200028491',
       specs: ['موقع استراتيجي راقٍ بالقرب من المراكز الحيوية', 'صكوك ملكية فورية مستقلة', 'جدران مزدوجة بعوازل صخرية', 'كراج سيارة مظلل'],
       guarantees: [{ title: 'الهيكل الإنشائي', duration: '10 سنوات', details: 'تأمين العيوب الخفية' }, { title: 'تمديدات الكهرباء والسباكة', duration: '20 سنة', details: 'ضمان معتمد' }],
@@ -137,7 +137,7 @@ async function seed() {
   const siteSettingsUpdate = {
     projectName: 'تاون هاوس الشامخة — الدمام', city: 'الدمام — حي حديقة الأثير',
     heroTitle: 'تاون هاوس الشامخة', heroSubtitle: 'عنوان الاستقرار والرفاهية العائلية بالدمام',
-    regaLicense: '1200028491', falLicense: '', whatsappNumber: '966500550223', phoneNumber: '+966 50 055 0223',
+    regaLicense: '1200028491', falLicense: '', whatsappNumber: '966543555223', phoneNumber: '+966 54 355 5223',
     mapUrl: 'https://maps.google.com/?q=Dammam+Al+Atheer+Park', heroImageUrl: '/images/shamkha/hero-exterior.webp',
   };
   const settings = await SiteSettings.findOne();

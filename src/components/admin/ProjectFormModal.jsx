@@ -12,7 +12,7 @@ export default function ProjectFormModal({ project, onClose, onSuccess }) {
     name: project?.name || '', slug: project?.slug || '', tagline: project?.tagline || '',
     description: project?.description || '', city: project?.city || 'الدمام', district: project?.district || '',
     status: project?.status || 'available', sortOrder: project?.sortOrder || 0,
-    contactPhone: project?.contactPhone || '0500550223', whatsappNumber: project?.whatsappNumber || '966500550223',
+    contactPhone: project?.contactPhone || '0543555223', whatsappNumber: project?.whatsappNumber || '966543555223',
     mapUrl: project?.mapUrl || '', regaLicense: project?.regaLicense || '', valLicense: project?.valLicense || '',
     heroImageUrl: project?.heroImageUrl || '', heroVideoUrl: project?.heroVideoUrl || '',
     tour3dUrl: project?.tour3dUrl || '', masterplanUrl: project?.masterplanUrl || '',

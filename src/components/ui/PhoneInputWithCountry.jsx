@@ -14,7 +14,7 @@ const countryCodes = [
 export default function PhoneInputWithCountry({
   value = '',
   onChange,
-  placeholder = '50 055 0223',
+  placeholder = '54 355 5223',
   required = false,
   disabled = false,
   className = '',

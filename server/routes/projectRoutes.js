@@ -26,8 +26,8 @@ const shamkhaFallback = {
   status: 'available',
   heroImageUrl: '/images/shamkha/hero-exterior.webp',
   masterplanUrl: '/images/shamkha/masterplan.webp',
-  contactPhone: '0500550223',
-  whatsappNumber: '966500550223',
+  contactPhone: '0543555223',
+  whatsappNumber: '966543555223',
   mapUrl: 'https://maps.google.com/?q=Dammam+Al+Atheer+Park',
   regaLicense: '1200028491',
   specs: [
@@ -63,7 +63,7 @@ const allProjectsFallback = [
     tagline: 'مجتمع تاون هاوس حديث بإطلالات مفتوحة وتشطيبات فاخرة',
     description: 'مشروع تاون هاوس سكني متكامل بمدينة الخبر، يضم وحدات دوبلكس بتصاميم عصرية مستقلة توفر خصوصية استثنائية للعائلة السعودية.',
     city: 'الخبر', district: 'حي الرفيعة', status: 'available', heroImageUrl: '/images/shamkha/hero-exterior.webp',
-    masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0500550223', whatsappNumber: '966500550223',
+    masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0543555223', whatsappNumber: '966543555223',
     mapUrl: 'https://maps.google.com/?q=Al+Khobar+Al+Rafeeah', regaLicense: '1200028491',
     specs: ['صك إلكتروني مستقل لكل وحدة سكنية', 'عدادات مياه وكهرباء مستقلة', 'كراج سيارة خاص ومدخل مستقل', 'تأسيس مصاعد راكبة بجميع النماذج', 'عزل حراري ومائي معتمد'],
     guarantees: [
@@ -79,7 +79,7 @@ const allProjectsFallback = [
     tagline: 'هندسة معمارية مستدامة واستقلالية إنشائية تامة',
     description: 'مشروع سكني نوعي في قلب حي النخيل بالدمام يركز على كفاءة الطاقة والإنارة الطبيعية مع استقلالية تامة في الجدران الإنشائية.',
     city: 'الدمام', district: 'حي النخيل', status: 'under_development', heroImageUrl: '/images/shamkha/interior-1.webp',
-    masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0500550223', whatsappNumber: '966500550223',
+    masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0543555223', whatsappNumber: '966543555223',
     mapUrl: 'https://maps.google.com/?q=Dammam+Al+Nakheel', regaLicense: '1200028491',
     specs: ['استقلالية إنشائية كاملة بدون فواصل مشتركة', 'نوافذ زجاجية مزدوجة عازلة للحرارة والصوت', 'صك ملكية إلكتروني مستقل وإفراغ فوري', 'تأمين شامل ضد العيوب الخفية'],
     guarantees: [
@@ -94,7 +94,7 @@ const allProjectsFallback = [
     tagline: 'فلل وتاون هاوس عائلية مستقلة بصكوك إلكترونية',
     description: 'مجمع سكني مرموق بالقرب من واحة الظهران، يتميز بتصاميم تجمع أصالة الهوية المعمارية مع أحدث حلول الاستدامة وجودة البناء.',
     city: 'الظهران', district: 'حي القصور', status: 'available', heroImageUrl: '/images/shamkha/render-b.webp',
-    masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0500550223', whatsappNumber: '966500550223',
+    masterplanUrl: '/images/shamkha/masterplan.webp', contactPhone: '0543555223', whatsappNumber: '966543555223',
     mapUrl: 'https://maps.google.com/?q=Dhahran+Al+Qusoor', regaLicense: '1200028491',
     specs: ['موقع استراتيجي راقٍ بالقرب من أهم المراكز التعليمية والتجارية', 'صكوك ملكية فورية مطابقة لمواصفات وزارة الإسكان', 'جدران مزدوجة بعوازل صخرية معتمدة', 'كراج سيارة مظلل'],
     guarantees: [

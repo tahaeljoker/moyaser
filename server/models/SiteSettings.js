@@ -8,8 +8,8 @@ const siteSettingsSchema = new mongoose.Schema(
     heroSubtitle: { type: String, default: 'عنوان الاستقرار والرفاهية العائلية بالدمام', trim: true },
     regaLicense: { type: String, default: '', trim: true },
     falLicense: { type: String, default: '', trim: true },
-    whatsappNumber: { type: String, default: '966500550223', trim: true },
-    phoneNumber: { type: String, default: '+966 50 055 0223', trim: true },
+    whatsappNumber: { type: String, default: '966543555223', trim: true },
+    phoneNumber: { type: String, default: '+966 54 355 5223', trim: true },
     mapUrl: { type: String, default: 'https://maps.google.com/?q=Dammam+Al+Atheer+Park', trim: true },
     aboutText: {
       type: String,
