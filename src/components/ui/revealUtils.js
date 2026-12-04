@@ -57,6 +57,10 @@ export function useInViewOnce({ threshold = 0.12, rootMargin = '0px 0px -40px 0p
   return [ref, isVisible, prefersReduced];
 }
 
+export function getStaggerDelay(index, stepMs = 120) {
+  return Math.max(0, Number(index) || 0) * stepMs;
+}
+
 export function staggerStageProps(inView, prefersReduced, delay = 0) {
   return {
     style: prefersReduced
