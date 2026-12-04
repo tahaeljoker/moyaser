@@ -51,7 +51,7 @@ export default function Hero({ settings = null }) {
       <div className="relative z-10 w-full max-w-4xl mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20 flex flex-col items-center text-center">
         {/* Pill Eyebrow */}
         <div
-          className={`inline-flex items-center justify-center rounded-full border border-[#c4a46a]/40 bg-[#1c271f] px-4 py-1.5 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          className={`inline-flex items-center justify-center px-4 py-1.5 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
         >
           <span
