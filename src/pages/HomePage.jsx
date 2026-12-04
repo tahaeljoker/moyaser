@@ -47,19 +47,10 @@ export default function HomePage() {
       {/* 1. Dark Green Hero (Band 1) */}
       <Hero settings={settings} />
 
-      {/* 2. Deep Green: Featured Shamkha + Gallery Crossfade */}
+      {/* 2. Cream: Zigzag Featured Shamkha + Gallery Crossfade */}
       <FeaturedShamkha settings={settings} />
 
-      {/* 3. Deep Green: Projects Showcase */}
-      <HomeProjects projects={projects} loading={loading} />
-
-      {/* 4. Deep Green: Pillars & Standards */}
-      <WhyUs settings={settings} />
-
-      {/* 5. Deep Green: Services */}
-      <HomeServices settings={settings} />
-
-      {/* 6. Deep Green: Real Stats Band (moved right before CTA) */}
+      {/* 3. Sand: Real Stats Band (shows "—" for unknown figures) */}
       <HomeStatsBand
         projectsCount={projects.length}
         unitsCount={unitsCount}
@@ -67,6 +58,15 @@ export default function HomePage() {
         availableUnitsCount={availableUnitsCount}
         loading={loading}
       />
+
+      {/* 4. Cream: Zigzag Projects Showcase */}
+      <HomeProjects projects={projects} loading={loading} />
+
+      {/* 5. Sand: Zigzag Pillars & Standards */}
+      <WhyUs settings={settings} />
+
+      {/* 6. Cream: Zigzag Services */}
+      <HomeServices settings={settings} />
 
       {/* 7. Sand: Contact CTA */}
       <HomeContactCta settings={settings} />
