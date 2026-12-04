@@ -9,7 +9,7 @@ const navItems = [
   { to: '/about', label: 'من نحن' },
   { to: '/services', label: 'خدماتنا' },
   { to: '/contact', label: 'تواصل معنا' },
-]; v
+];
 
 export default function Navbar({ settings = null }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
