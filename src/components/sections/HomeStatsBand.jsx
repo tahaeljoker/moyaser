@@ -1,4 +1,5 @@
 import Reveal from '../ui/Reveal.jsx';
+import { getStaggerDelay } from '../ui/revealUtils.js';
 
 export default function HomeStatsBand({
   projectsCount = null,
@@ -22,24 +23,23 @@ export default function HomeStatsBand({
   ];
 
   return (
-    <section className="py-12 md:py-16 bg-maysar-sand border-y border-[#c4a46a]/30" dir="rtl">
-      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-2xl bg-maysar-cream border border-[#c4a46a]/35 px-5 py-6 text-center space-y-2"
-            >
-              <span className="block font-display font-semibold text-3xl sm:text-4xl text-maysar-green tabular-nums">
-                {stat.value}
-              </span>
-              <span className="block text-xs sm:text-sm font-medium text-maysar-deep/80">
-                {stat.label}
-              </span>
-            </div>
+    <section className="py-16 md:py-20 bg-maysar-green border-y border-[#c4a46a]/30" dir="rtl">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-7">
+          {stats.map((stat, idx) => (
+            <Reveal key={stat.label} delay={getStaggerDelay(idx, 120)} direction="up">
+              <div className="rounded-3xl bg-maysar-deep border border-[#c4a46a]/35 px-5 py-7 text-center space-y-2 shadow-xs">
+                <span className="block font-display font-semibold text-3xl sm:text-5xl text-maysar-gold tabular-nums">
+                  {stat.value}
+                </span>
+                <span className="block text-xs sm:text-sm font-medium text-maysar-cream/85">
+                  {stat.label}
+                </span>
+              </div>
+            </Reveal>
           ))}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

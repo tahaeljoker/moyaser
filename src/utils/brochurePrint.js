@@ -26,7 +26,7 @@ export const triggerBrochurePrint = (model, brand) => {
 };
 
 export const getBrochureWhatsAppUrl = (model, brand) => {
-  const phone = brand?.whatsapp || '966500550223';
+  const phone = brand?.whatsapp || '966543555223';
   const text = encodeURIComponent(
     `السلام عليكم ورحمة الله، أود الاستفسار عن تفاصيل نموذج ${model?.code || ''} (${model?.name || ''}) بمشروع تاون هاوس الشامخة بالدمام.`
   );

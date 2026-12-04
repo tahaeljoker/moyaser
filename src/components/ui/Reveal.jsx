@@ -10,14 +10,18 @@ export default function Reveal({
 }) {
   const [ref, isVisible, prefersReduced] = useInViewOnce({ threshold });
 
-  const transformStyle =
-    direction === 'up'
-      ? isVisible
-        ? 'translate-y-0 opacity-100'
-        : 'translate-y-4 opacity-0'
-      : isVisible
-        ? 'opacity-100'
-        : 'opacity-0';
+  const hiddenByDirection = {
+    up: 'translate-y-4 opacity-0',
+    left: '-translate-x-6 opacity-0',
+    right: 'translate-x-6 opacity-0',
+    fade: 'opacity-0',
+  };
+
+  const transformStyle = isVisible
+    ? direction === 'fade'
+      ? 'opacity-100'
+      : 'translate-x-0 translate-y-0 opacity-100'
+    : hiddenByDirection[direction] || hiddenByDirection.up;
 
   return (
     <Tag
