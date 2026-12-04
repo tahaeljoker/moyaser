@@ -3,7 +3,7 @@ import { units } from './unitsData.js';
 
 export { models, units };
 
-const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || '966543555223';
+const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || '966500550223';
 const MAPS_QUERY = import.meta.env.VITE_GOOGLE_MAPS_QUERY || 'https://maps.google.com/?q=Dammam+Al+Atheer+Park';
 
 export const brand = {
@@ -13,9 +13,8 @@ export const brand = {
   district: 'حي حديقة الأثير',
   country: 'المملكة العربية السعودية',
   phone: `+${WHATSAPP}`,
-  phoneDisplay: '+966 54 355 5223',
+  phoneDisplay: '+966 50 055 0223',
   whatsapp: WHATSAPP,
-  logo: '/brand/brand-logo.png',
   logo: '/brand/brand-logo-beige.png',
   workingHours: 'طوال أيام الأسبوع — 9:00 صباحاً حتى 9:00 مساءً',
   mapQuery: MAPS_QUERY,

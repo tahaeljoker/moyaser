@@ -20,7 +20,7 @@ export default function Hero({ settings = null }) {
   return (
     <section
       dir="rtl"
-      className="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[70vh] flex items-center justify-center overflow-hidden bg-[#243127] text-[#F8F7F4]"
+      className="relative w-full min-h-[calc(100vh-90px)] sm:min-h-[calc(100vh-114px)] flex items-center justify-center overflow-hidden bg-[#243127] text-[#F8F7F4]"
     >
       {/* Flat Brand Mark Watermark (derived from public/brand/brand-mark.png) */}
       <svg
@@ -28,7 +28,7 @@ export default function Hero({ settings = null }) {
         viewBox="0 0 431 549"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[290px] sm:h-[380px] lg:h-[460px] w-auto z-0"
+        className="pointer-events-none select-none absolute -bottom-14 -right-8 sm:-bottom-20 sm:-right-10 lg:-bottom-24 lg:-right-12 w-[185px] sm:w-[250px] lg:w-[295px] h-auto z-0"
       >
         {/* Outer Frame */}
         <path
@@ -48,29 +48,21 @@ export default function Hero({ settings = null }) {
       </svg>
 
       {/* Centered Hero Content */}
-      <div className="relative z-10 w-full max-w-4xl mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20 flex flex-col items-center text-center">
+      <div className="relative z-10 w-full max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-24 flex flex-col items-center text-center">
         {/* Pill Eyebrow */}
         <div
-          className={`inline-flex items-center justify-center rounded-full border border-[#c4a46a]/40 bg-[#1c271f] px-4 py-1.5 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
+          className={`inline-flex items-center gap-2 rounded-full border border-[#c4a46a]/40 bg-[#1c271f] px-4 py-1.5 text-xs sm:text-[13px] font-medium text-[#c4a46a] transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${
+            mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
         >
-          <span
-            role="img"
-            aria-label={heroEyebrow}
-            className="block w-[176px] h-[85px] sm:w-[204px] sm:h-[99px] shrink-0"
-            style={{
-              backgroundImage: 'url(/brand/brand-logo.png)',
-              backgroundRepeat: 'no-repeat',
-              backgroundPosition: 'bottom center',
-              backgroundSize: '100% auto',
-            }}
-          />
+          <span>{heroEyebrow}</span>
         </div>
 
         {/* Two-Line H1 */}
         <h1
-          className={`mt-6 font-display font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-[56px] leading-[1.35] tracking-normal text-[#F8F7F4] transition-all duration-700 delay-150 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
+          className={`mt-6 font-display font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-[56px] leading-[1.35] tracking-normal text-[#F8F7F4] transition-all duration-700 delay-150 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${
+            mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
         >
           <span className="block">{heroTitleLine1}</span>
           <span className="block mt-3 sm:mt-4 text-maysar-gold">{heroTitleLine2}</span>
@@ -78,16 +70,18 @@ export default function Hero({ settings = null }) {
 
         {/* Subline */}
         <p
-          className={`mt-5 text-base sm:text-lg leading-relaxed text-[#F8F7F4]/85 transition-all duration-700 delay-300 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
+          className={`mt-5 text-base sm:text-lg leading-relaxed text-[#F8F7F4]/85 transition-all duration-700 delay-300 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${
+            mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
         >
           {settings?.heroSubtitle?.trim() || 'تصاميم عصرية.'}
         </p>
 
         {/* Action Buttons */}
         <div
-          className={`mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4 transition-all duration-700 delay-[450ms] ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
+          className={`mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4 transition-all duration-700 delay-[450ms] ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${
+            mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
         >
           <Link
             to="/projects"
@@ -105,8 +99,9 @@ export default function Hero({ settings = null }) {
 
         {/* Project Line */}
         <div
-          className={`mt-8 flex items-center justify-center gap-2.5 text-sm text-[#F8F7F4]/85 transition-all duration-700 delay-[600ms] ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
+          className={`mt-8 flex items-center justify-center gap-2.5 text-sm text-[#F8F7F4]/85 transition-all duration-700 delay-[600ms] ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${
+            mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
         >
           <span>{settings?.projectName?.trim() ? `◆ ${settings.projectName.trim()}` : '◆ تاون هاوس الشامخة – الدمام'}</span>
         </div>

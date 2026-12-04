@@ -2,7 +2,7 @@ import { MessageCircle } from 'lucide-react';
 import { brand } from '../../data/projectData.js';
 
 export default function FloatingWhatsApp({ whatsappNumber = null, projectName = null }) {
-  const targetNumber = whatsappNumber || brand.whatsapp || '966543555223';
+  const targetNumber = whatsappNumber || brand.whatsapp || '966500550223';
   const cleanNumber = String(targetNumber).replace(/\D/g, '');
   const digits = cleanNumber.startsWith('05') && cleanNumber.length === 10
     ? `966${cleanNumber.slice(1)}`

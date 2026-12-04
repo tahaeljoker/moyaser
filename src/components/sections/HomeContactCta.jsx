@@ -12,7 +12,7 @@ export default function HomeContactCta({ settings }) {
   );
   const ctaButtonLabel = pickStr(cta?.buttonLabel, 'احجز جلسة استشارية');
 
-  const whatsappNumber = settings?.whatsappNumber || '966543555223';
+  const whatsappNumber = settings?.whatsappNumber || '966500550223';
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     'السلام عليكم، أود حجز موعد استشارة عقارية لمشاريع شركة مُيسر للتطوير العقاري.'
   )}`;

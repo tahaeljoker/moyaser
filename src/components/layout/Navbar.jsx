@@ -9,7 +9,7 @@ const navItems = [
   { to: '/about', label: 'من نحن' },
   { to: '/services', label: 'خدماتنا' },
   { to: '/contact', label: 'تواصل معنا' },
-]; v
+];
 
 export default function Navbar({ settings = null }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -23,8 +23,8 @@ export default function Navbar({ settings = null }) {
   const sc = settings?.siteContent;
   const validLinks = Array.isArray(sc?.navbarLinks)
     ? sc.navbarLinks
-      .filter((l) => l && typeof l.label === 'string' && l.label.trim() && typeof l.to === 'string' && l.to.trim())
-      .map((l) => ({ label: l.label.trim(), to: l.to.trim() }))
+        .filter((l) => l && typeof l.label === 'string' && l.label.trim() && typeof l.to === 'string' && l.to.trim())
+        .map((l) => ({ label: l.label.trim(), to: l.to.trim() }))
     : [];
   const activeNavItems = validLinks.length > 0 ? validLinks : navItems;
   const rawLogoPath = typeof sc?.logoPath === 'string' ? sc.logoPath.trim() : '';
@@ -63,18 +63,19 @@ export default function Navbar({ settings = null }) {
 
   return (
     <>
-      <div aria-hidden="true" className="h-[90px] sm:h-[114px] w-full shrink-0 bg-[#243127]" />
-      <header className="fixed top-0 left-0 right-0 z-40 bg-[#243127]" dir="rtl">
+      <div aria-hidden="true" className="h-[90px] sm:h-[114px] w-full shrink-0 bg-[#0a2e23]" />
+      <header className="fixed top-0 left-0 right-0 z-40 bg-[#0a2e23]" dir="rtl">
         <div
-          className={`pointer-events-auto mt-[10px] mx-[10px] sm:mt-[18px] sm:mx-[60px] h-20 sm:h-24 px-4 sm:px-[36px] rounded-[24px] bg-[#f3ead7] backdrop-blur-md text-[#0a2e23] flex items-center justify-between transition-shadow duration-500 motion-reduce:transition-none ${scrolled ? 'shadow-[0_10px_30px_rgba(0,0,0,0.25)]' : 'shadow-none'
-            }`}
+          className={`pointer-events-auto mt-[10px] mx-[10px] sm:mt-[18px] sm:mx-[60px] h-20 sm:h-24 px-4 sm:px-[36px] rounded-[24px] bg-[#f3ead7] backdrop-blur-md text-[#0a2e23] flex items-center justify-between transition-shadow duration-500 motion-reduce:transition-none ${
+            scrolled ? 'shadow-[0_10px_30px_rgba(0,0,0,0.25)]' : 'shadow-none'
+          }`}
         >
           <Link to="/" className="flex items-center py-1 group shrink-0" title={brand.developer}>
             {!logoError ? (
               <img
                 src={logoSrc}
                 alt={brand.developer}
-                className="h-[74px] sm:h-[90px] w-auto max-w-none object-contain transition duration-300 group-hover:opacity-90"
+                className="h-16 sm:h-20 w-auto max-w-none object-contain transition duration-300 group-hover:opacity-90"
                 onError={() => setLogoError(true)}
               />
             ) : (
@@ -150,7 +151,8 @@ export default function Navbar({ settings = null }) {
                 to={item.to}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `block text-[15px] font-bold py-2.5 px-4 rounded-full transition-colors duration-150 ${isActive ? 'bg-[#e5eee9] text-[#0a2e23]' : 'text-[#0a2e23] hover:bg-[#e5eee9]/60'
+                  `block text-[15px] font-bold py-2.5 px-4 rounded-full transition-colors duration-150 ${
+                    isActive ? 'bg-[#e5eee9] text-[#0a2e23]' : 'text-[#0a2e23] hover:bg-[#e5eee9]/60'
                   }`
                 }
               >
