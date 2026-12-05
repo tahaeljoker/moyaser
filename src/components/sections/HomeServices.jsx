@@ -71,7 +71,7 @@ function ZigzagServiceRow({ srv, desc, isReversed }) {
             {/* Stage 1: Gold Label & Icon */}
             <div
               style={stage1.style}
-              className={`inline-flex items-center gap-2.5 text-xs font-bold text-maysar-gold ${stage1.className}`}
+              className={`inline-flex items-center gap-2.5 text-xs font-bold text-maysar-green ${stage1.className}`}
             >
               <div className="w-10 h-10 rounded-2xl bg-maysar-green border border-[#c4a46a]/35 flex items-center justify-center text-maysar-gold shrink-0">
                 <Icon className="w-5 h-5" />
@@ -82,7 +82,7 @@ function ZigzagServiceRow({ srv, desc, isReversed }) {
             {/* Stage 2: Gold Title */}
             <h3
               style={stage2.style}
-              className={`text-xl sm:text-2xl font-semibold font-display text-maysar-gold leading-snug ${stage2.className}`}
+              className={`text-xl sm:text-2xl font-semibold font-display text-maysar-deep leading-snug ${stage2.className}`}
             >
               {srv.title}
             </h3>
@@ -90,7 +90,7 @@ function ZigzagServiceRow({ srv, desc, isReversed }) {
             {/* Stage 3: Light Cream Body Text */}
             <p
               style={stage3.style}
-              className={`text-xs sm:text-sm text-maysar-cream/85 leading-relaxed font-normal ${stage3.className}`}
+              className={`text-xs sm:text-sm text-maysar-deep/75 leading-relaxed font-normal ${stage3.className}`}
             >
               {desc}
             </p>
@@ -116,18 +116,18 @@ export default function HomeServices({ settings = null }) {
   const services = validItems.length > 0 ? validItems : SERVICES;
 
   return (
-    <section className="py-20 md:py-28 bg-maysar-deep text-maysar-cream border-b border-[#c4a46a]/25 overflow-hidden" dir="rtl">
+    <section className="py-20 md:py-28 bg-maysar-cream text-maysar-deep border-b border-[#c4a46a]/25 overflow-hidden" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Centered Header */}
-        <Reveal delay={0} direction="up" className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-green border border-[#c4a46a]/40 text-xs font-bold text-maysar-gold">
+        <Reveal delay={0} direction="up" className="text-center max-w-2xl mx-auto space-y-3 bg-maysar-green rounded-3xl p-6 sm:p-8">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-deep border border-[#c4a46a]/40 text-xs font-bold text-maysar-green">
             <Compass className="w-3.5 h-3.5 text-maysar-gold" />
             <span>مجالات الاختصاص والتطوير</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-semibold font-display text-maysar-gold leading-tight">
             خدماتنا في التطوير العقاري
           </h2>
-          <p className="text-xs sm:text-sm text-maysar-cream/85 leading-relaxed font-normal">
+          <p className="text-xs sm:text-sm text-maysar-deep/75 leading-relaxed font-normal">
             نقدم حلولاً متكاملة ترتكز على الخبرة الإنشائية العميقة والشراكات المعتمدة لنلبي تطلعات التملك والاستثمار السكني الواعد.
           </p>
         </Reveal>
@@ -148,7 +148,7 @@ export default function HomeServices({ settings = null }) {
         <Reveal delay={120} direction="up" className="flex justify-end">
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#c4a46a]/60 hover:border-maysar-gold text-maysar-gold text-xs font-bold transition duration-300 hover:bg-maysar-green whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#c4a46a]/60 hover:border-maysar-gold text-maysar-deep text-xs hover:text-maysar-cream font-bold transition duration-300 hover:bg-maysar-green whitespace-nowrap"
           >
             <span>عرض تفاصيل الخدمات</span>
             <ArrowLeft className="w-4 h-4" />

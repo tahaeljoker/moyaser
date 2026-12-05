@@ -113,10 +113,10 @@ export default function HomeProjects({ projects = [], loading = false }) {
   const effectiveProjects = displayProjects.length > 0 ? displayProjects : projects;
 
   return (
-    <section className="py-20 md:py-28 bg-maysar-green text-maysar-cream border-b border-[#c4a46a]/25 overflow-hidden" dir="rtl">
+    <section className="py-20 md:py-28 bg-maysar-cream text-maysar-deep border-b border-[#c4a46a]/25 overflow-hidden" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
-        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 bg-maysar-green rounded-3xl p-6 sm:p-8">
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-deep border border-[#c4a46a]/45 text-xs font-bold text-maysar-gold">
               <Building2 className="w-3.5 h-3.5 text-maysar-gold" />
@@ -141,7 +141,7 @@ export default function HomeProjects({ projects = [], loading = false }) {
 
         {/* Dynamic Project Zigzag Rows */}
         {loading ? (
-          <div className="py-16 text-center text-xs text-maysar-cream/75 flex flex-col items-center justify-center gap-3">
+          <div className="py-16 text-center text-xs text-maysar-deep/70 flex flex-col items-center justify-center gap-3">
             <RefreshCw className="w-5 h-5 animate-spin motion-reduce:animate-none text-maysar-gold" />
             <span>جاري تحديث بيانات المشاريع...</span>
           </div>

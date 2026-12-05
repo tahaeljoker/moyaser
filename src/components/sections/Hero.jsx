@@ -28,7 +28,7 @@ export default function Hero({ settings = null }) {
         viewBox="0 0 431 549"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="pointer-events-none select-none absolute top-1/2 left-1/2 mt-5 -translate-x-1/2 -translate-y-1/2 h-[290px] sm:h-[380px] lg:h-[460px] w-auto z-0"
+        className="pointer-events-none select-none absolute top-1/2 left-1/2 mt-5 lg:mt-[90px] -translate-x-1/2 -translate-y-1/2 h-[290px] sm:h-[380px] lg:h-[460px] w-auto z-0"
       >
         {/* Outer Frame */}
         <path
@@ -51,7 +51,7 @@ export default function Hero({ settings = null }) {
       <div className="relative z-10 w-full max-w-4xl mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20 flex flex-col items-center text-center">
         {/* Pill Eyebrow */}
         <div
-          className={`relative -top-3 inline-flex items-center justify-center px-4 py-1.5 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          className={`relative -top-3 lg:-top-6 inline-flex items-center justify-center px-4 py-1.5 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
         >
           <span

@@ -23,7 +23,7 @@ export default function HomeStatsBand({
   ];
 
   return (
-    <section className="py-16 md:py-20 bg-maysar-green border-y border-[#c4a46a]/30" dir="rtl">
+    <section className="py-16 md:py-20 bg-maysar-cream border-y border-[#c4a46a]/30" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-7">
           {stats.map((stat, idx) => (

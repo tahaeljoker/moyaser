@@ -39,10 +39,10 @@ export default function WhyUs({ settings = null }) {
   const pillars = validPillars.length > 0 ? validPillars : PILLARS;
 
   return (
-    <section className="py-20 md:py-28 bg-maysar-green text-maysar-cream border-b border-[#c4a46a]/25 overflow-hidden" dir="rtl">
+    <section className="py-20 md:py-28 bg-maysar-cream text-maysar-deep border-b border-[#c4a46a]/25 overflow-hidden" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
-        <Reveal className="max-w-2xl space-y-3">
+        <Reveal className="max-w-2xl space-y-3 bg-maysar-green rounded-3xl p-6 sm:p-8">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-deep border border-[#c4a46a]/45 text-xs font-bold text-maysar-gold">
             <Award className="w-3.5 h-3.5 text-maysar-gold" />
             <span>معايير التطوير العقاري</span>
@@ -66,7 +66,7 @@ export default function WhyUs({ settings = null }) {
                   <div
                     className={`h-full p-6 rounded-3xl border transition-all duration-300 flex flex-col justify-between space-y-4 ${
                       isCreamCard
-                        ? 'bg-maysar-cream border-[#c4a46a]/45 text-maysar-deep hover:border-maysar-gold'
+                        ? 'bg-maysar-sand border-[#c4a46a]/45 text-maysar-deep hover:border-maysar-gold'
                         : 'bg-maysar-deep border-[#c4a46a]/35 text-maysar-cream hover:border-maysar-gold'
                     }`}
                   >
