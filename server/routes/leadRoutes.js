@@ -11,6 +11,32 @@ import { syncLeadToGoogleSheet, notifySalesViaWhatsApp } from '../services/leadI
 
 const router = Router();
 const intlPhoneRegex = /^\+?[1-9]\d{7,14}$/;
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
+const CLOSED_LEAD_STAGES = new Set(['closed', 'cancelled', 'sold']);
+
+function getLeadActivityTimestamp(lead) {
+  const activityTimestamp = (lead.activityLog || []).reduce((newest, activity) => {
+    const timestamp = new Date(activity.createdAt).getTime();
+    return Number.isFinite(timestamp) && (newest === null || timestamp > newest) ? timestamp : newest;
+  }, null);
+  if (activityTimestamp !== null) return activityTimestamp;
+
+  for (const fallback of [lead.updatedAt, lead.createdAt]) {
+    const timestamp = fallback ? new Date(fallback).getTime() : NaN;
+    if (Number.isFinite(timestamp)) return timestamp;
+  }
+  return null;
+}
+
+function getLeadActionStatus(lead, now) {
+  const lastActivity = getLeadActivityTimestamp(lead);
+  const ageInMs = lastActivity === null ? 0 : Math.max(0, now - lastActivity);
+  return {
+    needsAction: !CLOSED_LEAD_STAGES.has(lead.stage) && lastActivity !== null && ageInMs > 5 * DAY_IN_MS,
+    stuckDays: Math.floor(ageInMs / DAY_IN_MS),
+    lastActivity,
+  };
+}
 
 const getNextSalesAgent = async () => {
   try {
@@ -133,7 +159,7 @@ router.post('/admin/leads', verifyToken, requireRole(['super_admin', 'admin', 'r
 // GET /api/admin/leads (Protected)
 router.get('/admin/leads', verifyToken, requireRole(['super_admin', 'admin', 'receptionist', 'sales']), async (req, res) => {
   try {
-    const { stage, unitCode, search, projectId, slug, projectSlug } = req.query;
+    const { stage, unitCode, search, projectId, slug, projectSlug, needsAction, sort } = req.query;
     const filter = {};
     if (req.user.role === 'sales') filter.assignedAgent = req.user.id;
     if (stage && ['prospective', 'reserved', 'closed', 'cancelled'].includes(stage)) filter.stage = stage;
@@ -149,6 +175,7 @@ router.get('/admin/leads', verifyToken, requireRole(['super_admin', 'admin', 're
     }
 
     const matchStage = req.user.role === 'sales' ? [{ $match: { assignedAgent: new mongoose.Types.ObjectId(req.user.id) } }] : [];
+    const now = Date.now();
     const [leads, counts] = await Promise.all([
       Lead.find(filter).sort({ createdAt: -1 }).populate('assignedAgent', 'name email phone'),
       Lead.aggregate([...matchStage, { $group: { _id: '$stage', count: { $sum: 1 } } }]),
@@ -156,7 +183,18 @@ router.get('/admin/leads', verifyToken, requireRole(['super_admin', 'admin', 're
 
     const summary = { prospective: 0, reserved: 0, closed: 0, cancelled: 0, total: 0 };
     counts.forEach((c) => { if (summary[c._id] !== undefined) summary[c._id] = c.count; summary.total += c.count; });
-    res.json({ success: true, summary, count: leads.length, data: leads });
+    const responseLeads = leads.map((lead) => {
+      const data = lead.toObject();
+      const actionStatus = getLeadActionStatus(data, now);
+      return {
+        data: { ...data, needsAction: actionStatus.needsAction, stuckDays: actionStatus.stuckDays },
+        lastActivity: actionStatus.lastActivity,
+      };
+    })
+      .filter((lead) => needsAction !== 'true' || lead.data.needsAction);
+    if (sort === 'oldest') responseLeads.sort((a, b) => a.lastActivity - b.lastActivity);
+    const data = responseLeads.map((lead) => lead.data);
+    res.json({ success: true, summary, count: data.length, data });
   } catch (error) {
     res.status(500).json({ success: false, message: 'فشل استرجاع سجل الطلبات.' });
   }

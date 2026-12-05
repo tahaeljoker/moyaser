@@ -14,6 +14,7 @@ export default function InspectionModal({ isOpen, onClose, data, onShowToast }) 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('+966');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const prop = data?.propertyId ? properties.find((p) => p.id === data.propertyId) : null;
   const unit = data?.unit || (data?.unitId ? units.find((u) => String(u.id) === String(data.unitId) || u.unitCode === data.unitId) : null);
@@ -48,6 +49,7 @@ export default function InspectionModal({ isOpen, onClose, data, onShowToast }) 
     }
 
     setIsSubmitting(true);
+    setSubmitError('');
     let ticket = `#MS-${Math.floor(1000 + Math.random() * 9000)}`;
     const unitCodeStr = unit ? (unit.unitCode || `U-${unit.id}`) : null;
 
@@ -71,6 +73,8 @@ export default function InspectionModal({ isOpen, onClose, data, onShowToast }) 
       }
     } catch (err) {
       console.warn('[InspectionModal] API sync fallback:', err.message);
+      setSubmitError('تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا عبر واتساب.');
+      return;
     } finally {
       setIsSubmitting(false);
     }
@@ -162,6 +166,11 @@ export default function InspectionModal({ isOpen, onClose, data, onShowToast }) 
           </div>
 
           <div className="pt-2 flex flex-col gap-2">
+            {submitError && (
+              <p role="alert" className="text-rose-400 text-xs font-medium text-center">
+                {submitError}
+              </p>
+            )}
             <button
               type="submit"
               disabled={isSubmitting}

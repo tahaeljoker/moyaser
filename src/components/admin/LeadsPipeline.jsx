@@ -39,6 +39,21 @@ const stageProgress = {
   closed: { step: 3, barColor: 'bg-emerald-600' },
   cancelled: { step: 0, barColor: 'bg-slate-300' },
 };
+const arabicNumberFormatter = new Intl.NumberFormat('ar-SA');
+
+const getLastActivityTimestamp = (lead) => {
+  const latestActivity = (lead.activityLog || []).reduce((latest, activity) => {
+    const timestamp = new Date(activity.createdAt).getTime();
+    return Number.isFinite(timestamp) && (latest === null || timestamp > latest) ? timestamp : latest;
+  }, null);
+  if (latestActivity !== null) return latestActivity;
+
+  for (const fallback of [lead.updatedAt, lead.createdAt]) {
+    const timestamp = fallback ? new Date(fallback).getTime() : NaN;
+    if (Number.isFinite(timestamp)) return timestamp;
+  }
+  return 0;
+};
 
 const getStatusPresentation = (lead) => {
   const sold = isSoldDisplay(lead);
@@ -101,6 +116,8 @@ export default function LeadsPipeline({ leads = [], onUpdateLead, onRefresh }) {
   const [projects, setProjects] = useState([]);
   const [projectFilter, setProjectFilter] = useState('all');
   const [activeStage, setActiveStage] = useState('all');
+  const [needsActionOnly, setNeedsActionOnly] = useState(false);
+  const [sortOldest, setSortOldest] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [staffList, setStaffList] = useState([]);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -117,9 +134,10 @@ export default function LeadsPipeline({ leads = [], onUpdateLead, onRefresh }) {
   }, [leads, selectedLead]);
 
   const filteredLeads = useMemo(() => {
-    return leads.filter((lead) => {
+    const matchingLeads = leads.filter((lead) => {
       const matchProject = projectFilter === 'all' || String(lead.projectId) === projectFilter;
       const matchStage = activeStage === 'all' || lead.stage === activeStage;
+      const matchNeedsAction = !needsActionOnly || lead.needsAction;
       const q = searchQuery.toLowerCase().trim();
       const matchSearch = !q ||
         lead.fullName?.toLowerCase().includes(q) ||
@@ -127,9 +145,15 @@ export default function LeadsPipeline({ leads = [], onUpdateLead, onRefresh }) {
         lead.ticketNumber?.toLowerCase().includes(q) ||
         lead.unitCode?.toLowerCase().includes(q) ||
         lead.projectName?.toLowerCase().includes(q);
-      return matchProject && matchStage && matchSearch;
+      return matchProject && matchStage && matchNeedsAction && matchSearch;
     });
-  }, [leads, projectFilter, activeStage, searchQuery]);
+    if (sortOldest) {
+      matchingLeads.sort((a, b) => getLastActivityTimestamp(a) - getLastActivityTimestamp(b));
+    }
+    return matchingLeads;
+  }, [leads, projectFilter, activeStage, needsActionOnly, searchQuery, sortOldest]);
+
+  const needsActionCount = leads.filter((lead) => lead.needsAction).length;
 
   const handleExport = () => {
     const headers = ['رقم الطلب', 'المشروع', 'الاسم', 'الجوال', 'المصدر', 'الوحدة', 'المرحلة', 'المستشار', 'تاريخ التسجيل'];
@@ -199,6 +223,21 @@ export default function LeadsPipeline({ leads = [], onUpdateLead, onRefresh }) {
             <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono tabular-nums ${activeStage === tab.id ? 'bg-emerald-900 text-white' : 'bg-slate-100 text-slate-600'}`}>{tab.count}</span>
           </button>
         ))}
+        <button
+          onClick={() => setNeedsActionOnly((current) => !current)}
+          aria-pressed={needsActionOnly}
+          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap ${needsActionOnly ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'text-slate-600 hover:text-rose-800 hover:bg-rose-50'}`}
+        >
+          <span>محتاج إجراء</span>
+          <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono tabular-nums ${needsActionOnly ? 'bg-rose-200 text-rose-800' : 'bg-slate-100 text-slate-600'}`}>{needsActionCount}</span>
+        </button>
+        <button
+          onClick={() => setSortOldest((current) => !current)}
+          aria-pressed={sortOldest}
+          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${sortOldest ? 'bg-slate-200 text-slate-900' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'}`}
+        >
+          الأقدم أولاً
+        </button>
       </div>
 
       {filteredLeads.length === 0 ? (
@@ -269,6 +308,11 @@ export default function LeadsPipeline({ leads = [], onUpdateLead, onRefresh }) {
                               {statusInfo.sold && (
                                 <span className="px-2 py-0.5 rounded-full bg-emerald-800 text-white text-[10px] font-bold">
                                   مباع (للعرض)
+                                </span>
+                              )}
+                              {lead.needsAction && (
+                                <span className="px-2 py-0.5 rounded border border-rose-200 bg-rose-50 text-rose-700 text-[10px] font-bold tabular-nums">
+                                  متأخر {arabicNumberFormatter.format(lead.stuckDays)} أيام
                                 </span>
                               )}
                               {isExpired && (
