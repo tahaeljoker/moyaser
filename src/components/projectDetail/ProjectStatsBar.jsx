@@ -93,7 +93,7 @@ export default function ProjectStatsBar({
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           {stats.map((stat, idx) => (
             <Reveal key={stat.label} delay={getStaggerDelay(idx, 120)} direction="up">
-              <div className="min-w-0 p-4 sm:p-5 rounded-2xl bg-maysar-deep border border-[#c4a46a]/30 text-center space-y-1.5">
+              <div className="min-w-0 p-4 sm:p-5 rounded-2xl bg-maysar-green border border-[#c4a46a]/30 text-center space-y-1.5">
                 <span className="block text-[11px] sm:text-xs font-medium text-maysar-cream/85">
                   {stat.label}
                 </span>

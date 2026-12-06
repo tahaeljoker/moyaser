@@ -43,20 +43,20 @@ export default function ProjectModelsTabs({
   return (
     <section
       id="project-models-section"
-      className="py-20 md:py-28 bg-maysar-green text-maysar-cream border-b border-[#c4a46a]/25 scroll-mt-28 overflow-hidden"
+      className="py-20 md:py-28 bg-maysar-cream text-maysar-deep border-b border-[#c4a46a]/25 scroll-mt-28 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <Reveal direction="right" className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-deep border border-[#c4a46a]/40 text-xs font-bold text-maysar-cream">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-green border border-[#c4a46a]/40 text-xs font-bold text-maysar-cream">
             <Layers className="w-3.5 h-3.5 text-maysar-cream" />
             <span>التصاميم الهندسية</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-semibold font-display text-maysar-gold leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-semibold font-display text-maysar-green leading-tight">
             النماذج والمخططات المعمارية
           </h2>
         </Reveal>
 
-        {/* Option A: Cream Accordion Cards on Dark Green Band with Zigzag Panels */}
+        {/* Dark Green Accordion Cards on Cream Band with Zigzag Panels */}
         <div className="space-y-4">
           {models.map((m, idx) => {
             const isOpen = openCode === m.code;
@@ -115,7 +115,7 @@ export default function ProjectModelsTabs({
                 direction={revealDir}
               >
                 <div
-                  className={`rounded-2xl sm:rounded-3xl bg-maysar-cream text-maysar-deep border transition-colors motion-reduce:transition-none overflow-hidden ${
+                  className={`rounded-2xl sm:rounded-3xl bg-maysar-green text-maysar-cream border transition-colors motion-reduce:transition-none overflow-hidden ${
                     isOpen
                       ? 'border-[#c4a46a]/70 shadow-sm'
                       : 'border-[#c4a46a]/35 hover:border-[#c4a46a]/65'
@@ -135,26 +135,26 @@ export default function ProjectModelsTabs({
                   >
                     <div className="min-w-0 flex-1 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-maysar-green text-[11px] font-bold text-maysar-gold tabular-nums shrink-0">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-maysar-deep text-[11px] font-bold text-maysar-gold tabular-nums shrink-0">
                           نموذج {m.code || '—'}
                         </span>
-                        <span className="font-display font-semibold text-base sm:text-xl text-maysar-green min-w-0">
+                        <span className="font-display font-semibold text-base sm:text-xl text-maysar-cream min-w-0">
                           {m.name || '—'}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs text-maysar-deep/75">
-                        <span className="font-semibold text-maysar-green tabular-nums">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs text-maysar-cream/75">
+                        <span className="font-semibold text-maysar-gold tabular-nums">
                           {m.area || '—'}
                         </span>
-                        <span aria-hidden="true" className="text-maysar-deep/35">•</span>
+                        <span aria-hidden="true" className="text-maysar-cream/35">•</span>
                         <span className="min-w-0">{shortSpec}</span>
                       </div>
                     </div>
 
-                    <span className="w-9 h-9 rounded-full bg-maysar-sand border border-[#c4a46a]/40 flex items-center justify-center shrink-0">
+                    <span className="w-9 h-9 rounded-full bg-maysar-deep border border-[#c4a46a]/40 flex items-center justify-center shrink-0">
                       <ChevronDown
-                        className={`w-4 h-4 text-maysar-green transition-transform duration-300 motion-reduce:transition-none ${
+                        className={`w-4 h-4 text-maysar-cream transition-transform duration-300 motion-reduce:transition-none ${
                           isOpen ? 'rotate-180' : 'rotate-0'
                         }`}
                       />
@@ -182,29 +182,29 @@ export default function ProjectModelsTabs({
                           {/* Specs Table + Model Summary */}
                           <div className={`lg:col-span-6 space-y-4 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
                             <div style={stage1.style} className={`flex flex-wrap items-center justify-between gap-2 ${stage1.className}`}>
-                              <h3 className="font-display font-semibold text-lg text-maysar-green">
+                              <h3 className="font-display font-semibold text-lg text-maysar-cream">
                                 نموذج {m.code || '—'} — {m.name || '—'}
                               </h3>
-                              <span className="font-display text-xs font-semibold text-maysar-gold bg-maysar-green px-3.5 py-1.5 rounded-full border border-[#c4a46a]/40 tabular-nums shrink-0">
+                              <span className="font-display text-xs font-semibold text-maysar-gold bg-maysar-deep px-3.5 py-1.5 rounded-full border border-[#c4a46a]/40 tabular-nums shrink-0">
                                 {priceLabel}
                               </span>
                             </div>
 
                             <p
                               style={stage2.style}
-                              className={`text-xs sm:text-sm text-maysar-deep/80 leading-relaxed ${stage2.className}`}
+                              className={`text-xs sm:text-sm text-maysar-cream/85 leading-relaxed ${stage2.className}`}
                             >
                               {m.description || '—'}
                             </p>
 
                             <div
                               style={stage3.style}
-                              className={`rounded-2xl bg-maysar-sand/85 border border-[#c4a46a]/30 divide-y divide-[#c4a46a]/20 overflow-hidden text-xs ${stage3.className}`}
+                              className={`rounded-2xl bg-maysar-deep border border-[#c4a46a]/30 divide-y divide-[#c4a46a]/20 overflow-hidden text-xs ${stage3.className}`}
                             >
                               {specRows.map(([lbl, val]) => (
                                 <div key={lbl} className="flex items-center justify-between gap-3 px-4 py-3">
-                                  <span className="text-maysar-deep/70 font-medium shrink-0">{lbl}</span>
-                                  <span className="font-bold text-maysar-green text-left tabular-nums">{val}</span>
+                                  <span className="text-maysar-cream/75 font-medium shrink-0">{lbl}</span>
+                                  <span className="font-bold text-maysar-gold text-left tabular-nums">{val}</span>
                                 </div>
                               ))}
                             </div>
@@ -213,7 +213,7 @@ export default function ProjectModelsTabs({
                           {/* Render + Trimmed Object-Contain Floor Plans */}
                           <div className={`lg:col-span-6 space-y-4 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
                             {renderSrc && (
-                              <div className="rounded-2xl overflow-hidden bg-maysar-sand border border-[#c4a46a]/30 aspect-[16/10]">
+                              <div className="rounded-2xl overflow-hidden bg-maysar-deep border border-[#c4a46a]/30 aspect-[16/10]">
                                 <img
                                   src={renderSrc}
                                   alt={m.name || `نموذج ${m.code}`}
@@ -247,7 +247,7 @@ export default function ProjectModelsTabs({
                                 ))}
                               </div>
                             ) : (
-                              <div className="rounded-2xl bg-maysar-sand/70 border border-[#c4a46a]/25 p-6 text-center text-xs text-maysar-deep/60">
+                              <div className="rounded-2xl bg-maysar-deep border border-[#c4a46a]/25 p-6 text-center text-xs text-maysar-cream/70">
                                 —
                               </div>
                             )}

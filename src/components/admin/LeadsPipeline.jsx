@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Search, MessageCircle, FileText, UserCheck, UserPlus, Clock, Download, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Search, MessageCircle, FileText, UserCheck, UserPlus, Clock, Download, AlertTriangle, RefreshCw, ArrowDownWideNarrow } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { fetchAdminUsers, fetchProjects } from '../../services/api.js';
 import { exportToCsv } from '../../utils/exportCsv.js';
@@ -210,7 +210,7 @@ export default function LeadsPipeline({ leads = [], onUpdateLead, onRefresh }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-4 border-b border-slate-100">
+      <div className="flex flex-wrap items-center gap-1.5 pb-2 mb-4 border-b border-slate-100">
         {[
           { id: 'all', label: 'الكل', count: leads.length },
           { id: 'prospective', label: 'استفسار', count: leads.filter((l) => l.stage === 'prospective').length },
@@ -234,15 +234,18 @@ export default function LeadsPipeline({ leads = [], onUpdateLead, onRefresh }) {
         <button
           onClick={() => setSortOldest((current) => !current)}
           aria-pressed={sortOldest}
-          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${sortOldest ? 'bg-slate-200 text-slate-900' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'}`}
+          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap ${sortOldest ? 'bg-emerald-800 text-white border border-emerald-800' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'}`}
         >
+          {sortOldest && <ArrowDownWideNarrow className="w-3.5 h-3.5" />}
           الأقدم أولاً
         </button>
       </div>
 
       {filteredLeads.length === 0 ? (
         <div className="text-center py-12 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-xs font-medium text-slate-500">
-          لا توجد طلبات مطابقة للبحث أو المشروع المحدد.
+          {needsActionOnly
+            ? 'لا توجد طلبات تحتاج إلى إجراء مطابقة للبحث أو المشروع المحدد.'
+            : 'لا توجد طلبات مطابقة للبحث أو المشروع المحدد.'}
         </div>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-slate-200">

@@ -60,35 +60,20 @@ export default function WhyUs({ settings = null }) {
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
             {pillars.map((item, idx) => {
               const Icon = item.icon;
-              const isCreamCard = idx === 1 || idx === 2;
               return (
                 <Reveal key={idx} delay={getStaggerDelay(idx, 120)} direction="up" className="h-full">
                   <div
-                    className={`h-full p-6 rounded-3xl border transition-all duration-300 flex flex-col justify-between space-y-4 ${
-                      isCreamCard
-                        ? 'bg-maysar-sand border-[#c4a46a]/45 text-maysar-deep hover:border-maysar-gold'
-                        : 'bg-maysar-deep border-[#c4a46a]/35 text-maysar-cream hover:border-maysar-gold'
-                    }`}
+                    className="h-full p-6 rounded-3xl border border-[#c4a46a]/45 bg-maysar-sand text-maysar-deep hover:border-maysar-gold transition-all duration-300 flex flex-col justify-between space-y-4"
                   >
-                    <div
-                      className={`w-11 h-11 rounded-2xl border flex items-center justify-center shadow-xs ${
-                        isCreamCard
-                          ? 'bg-maysar-green border-[#c4a46a]/40 text-maysar-gold'
-                          : 'bg-maysar-green border-[#c4a46a]/40 text-maysar-gold'
-                      }`}
-                    >
+                    <div className="w-11 h-11 rounded-2xl bg-maysar-green border border-[#c4a46a]/40 text-maysar-gold flex items-center justify-center shadow-xs">
                       <Icon className="w-5 h-5" />
                     </div>
 
                     <div className="space-y-2">
-                      <h3 className="text-base font-semibold font-display text-maysar-gold leading-snug">
+                      <h3 className="text-base font-semibold font-display text-maysar-green leading-snug">
                         {idx === 1 ? (settings?.siteCopy?.whyUsIndependenceTitle?.trim() || item.title) : item.title}
                       </h3>
-                      <p
-                        className={`text-xs leading-relaxed font-normal ${
-                          isCreamCard ? 'text-maysar-deep/85' : 'text-maysar-cream/85'
-                        }`}
-                      >
+                      <p className="text-xs leading-relaxed font-normal text-maysar-deep/85">
                         {idx === 1 ? (settings?.siteCopy?.whyUsIndependenceDesc?.trim() || item.desc) : item.desc}
                       </p>
                     </div>

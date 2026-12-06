@@ -233,8 +233,8 @@ export default function ProjectDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-maysar-green flex items-center justify-center text-xs text-maysar-cream gap-2 font-sans" dir="rtl">
-        <RefreshCw className="w-5 h-5 text-maysar-cream animate-spin motion-reduce:animate-none" />
+      <div className="min-h-screen bg-maysar-cream flex items-center justify-center text-xs text-maysar-deep gap-2 font-sans" dir="rtl">
+        <RefreshCw className="w-5 h-5 text-maysar-green animate-spin motion-reduce:animate-none" />
         <span>جاري تحميل بيانات المشروع...</span>
       </div>
     );
@@ -242,15 +242,15 @@ export default function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-maysar-green text-maysar-cream flex flex-col justify-between font-sans" dir="rtl">
+      <div className="min-h-screen bg-maysar-cream text-maysar-deep flex flex-col justify-between font-sans" dir="rtl">
         <Navbar />
         <div className="max-w-md mx-auto text-center py-24 space-y-4 px-4">
-          <div className="p-8 rounded-3xl bg-maysar-cream text-maysar-deep border border-[#c4a46a]/35 space-y-4">
-            <h1 className="text-xl font-semibold text-maysar-green font-display">المشروع غير موجود</h1>
-            <p className="text-xs text-maysar-deep/80">تأكد من صحة الرابط أو تصفح المشاريع المتاحة.</p>
+          <div className="p-8 rounded-3xl bg-maysar-green text-maysar-cream border border-[#c4a46a]/35 space-y-4">
+            <h1 className="text-xl font-semibold text-maysar-gold font-display">المشروع غير موجود</h1>
+            <p className="text-xs text-maysar-cream/80">تأكد من صحة الرابط أو تصفح المشاريع المتاحة.</p>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-maysar-green hover:bg-maysar-deep text-maysar-cream text-xs font-bold rounded-xl transition"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-maysar-cream hover:bg-white text-maysar-green text-xs font-bold rounded-xl transition"
             >
               <span>العودة للمشاريع</span>
               <ArrowLeft className="w-4 h-4" />
@@ -283,21 +283,20 @@ export default function ProjectDetailPage() {
   const heroStage3 = staggerStageProps(heroCaptionInView, heroPrefersReduced, 300);
 
   return (
-    <div className="min-h-screen bg-maysar-green text-maysar-cream flex flex-col font-sans" dir="rtl">
+    <div className="min-h-screen bg-maysar-cream text-maysar-deep flex flex-col font-sans" dir="rtl">
       <Navbar />
 
       {/* 1. Full-Bleed Hero with Subtle Slow Zoom & Staggered Caption */}
       <section
         ref={heroSectionRef}
-        className="relative min-h-[380px] sm:min-h-[430px] flex items-center bg-maysar-green text-maysar-cream pt-10 pb-20 sm:pt-14 sm:pb-24 overflow-hidden"
+        className="relative min-h-[380px] sm:min-h-[430px] flex items-center bg-[#243127] text-maysar-cream pt-10 pb-20 sm:pt-14 sm:pb-24 overflow-hidden"
       >
-        <div className="absolute inset-0 z-0 overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden">
           <img
-            src={project.heroImageUrl || '/images/shamkha/hero-exterior.webp'}
-            alt={project.name}
-            className="w-full h-full object-cover animate-ken-burns-slow motion-reduce:animate-none"
+            src="/brand/brand-logo.png"
+            alt=""
+            className="h-[210px] sm:h-[280px] lg:h-[340px] w-auto max-w-[70vw] object-contain opacity-[0.12]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#182018]/92 via-[#243126]/70 to-[#243126]/50" />
         </div>
 
         <div ref={heroCaptionRef} className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -357,7 +356,7 @@ export default function ProjectDetailPage() {
         largestArea={largestArea > 0 ? largestArea : null}
       />
 
-      {/* 3. Architectural Models Section (Accordion on Dark Green Band + Cream Cards) */}
+      {/* 3. Architectural Models Section (Dark Green Cards on Cream Band) */}
       {vs.models !== false && normalizedModels.length > 0 && (
         <ProjectModelsTabs
           models={normalizedModels}
@@ -367,16 +366,16 @@ export default function ProjectDetailPage() {
         />
       )}
 
-      {/* 4. Unit Matrix Section (Deep Green Band + Cream Unit Cards) */}
+      {/* 4. Unit Matrix Section (Cream Band + Dark Green Unit Cards) */}
       {vs.unitMatrix !== false && units.length > 0 && (
-        <section className="py-20 md:py-28 bg-maysar-deep text-maysar-cream border-b border-[#c4a46a]/25 overflow-hidden">
+        <section className="py-20 md:py-28 bg-maysar-cream text-maysar-deep border-b border-[#c4a46a]/25 overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <Reveal direction="right" className="space-y-3">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-green border border-[#c4a46a]/40 text-xs font-bold text-maysar-cream">
                 <Building2 className="w-3.5 h-3.5 text-maysar-cream" />
                 <span>مصفوفة الوحدات السكنية</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-semibold font-display text-maysar-gold leading-tight">
+              <h2 className="text-2xl sm:text-4xl font-semibold font-display text-maysar-green leading-tight">
                 الوحدات وحالة التوفر (<span className="tabular-nums">{units.length || '—'}</span> وحدة)
               </h2>
             </Reveal>
@@ -398,34 +397,34 @@ export default function ProjectDetailPage() {
                       type="button"
                       onClick={() => setSelectedUnit(u)}
                       className={`w-full h-full p-4 rounded-2xl border transition-colors text-right flex flex-col justify-between ${isSelected
-                        ? 'bg-maysar-green text-maysar-cream border-maysar-cream/65 shadow-sm'
-                        : 'bg-maysar-cream border-[#c4a46a]/35 text-maysar-deep hover:border-maysar-cream'
+                        ? 'bg-maysar-deep text-maysar-cream border-[#c4a46a]/70 shadow-sm'
+                        : 'bg-maysar-green border-[#c4a46a]/35 text-maysar-cream hover:border-[#c4a46a]/70'
                         }`}
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-1.5">
-                          <span className={`font-mono font-bold text-xs tabular-nums ${isSelected ? 'text-maysar-gold' : 'text-maysar-green'}`}>
+                          <span className="font-mono font-bold text-xs tabular-nums text-maysar-gold">
                             {u.unitCode || '—'}
                           </span>
                           <span
                             className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${isSelected
                               ? 'bg-maysar-cream text-maysar-green border-transparent'
                               : u.status === 'available'
-                                ? 'bg-maysar-green text-maysar-cream border-transparent'
+                                ? 'bg-maysar-cream text-maysar-green border-transparent'
                                 : 'bg-maysar-sand text-maysar-deep/75 border-[#c4a46a]/25'
                               }`}
                           >
                             {u.status === 'available' ? 'متاح' : u.status === 'reserved' ? 'محجوز' : 'مباع'}
                           </span>
                         </div>
-                        <span className={`text-[11px] block ${isSelected ? 'text-maysar-cream/85' : 'text-maysar-deep/75'}`}>
+                        <span className="text-[11px] block text-maysar-cream/85">
                           نموذج {u.model || '—'}
                         </span>
                       </div>
                       <div
                         className={`mt-3 pt-2 border-t text-[11px] font-bold tabular-nums ${isSelected
                           ? 'border-maysar-cream/20 text-maysar-gold'
-                          : 'border-[#c4a46a]/25 text-maysar-green'
+                          : 'border-[#c4a46a]/25 text-maysar-gold'
                           }`}
                       >
                         {priceLabel}
@@ -439,8 +438,8 @@ export default function ProjectDetailPage() {
         </section>
       )}
 
-      {/* 5. Specs, Guarantees & After-Sales Tabs (Dark Green Band + Staggered Cream Cards) */}
-      <section className="py-20 md:py-24 bg-maysar-green text-maysar-cream border-b border-[#c4a46a]/25 overflow-hidden">
+      {/* 5. Specs, Guarantees & After-Sales Tabs (Cream Band + Staggered Green Cards) */}
+      <section className="py-20 md:py-24 bg-maysar-cream text-maysar-deep border-b border-[#c4a46a]/25 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <Reveal direction="right">
             <div className="flex items-center gap-2 border-b border-[#c4a46a]/25 pb-3 overflow-x-auto">
@@ -454,8 +453,8 @@ export default function ProjectDetailPage() {
                   type="button"
                   onClick={() => setActiveTab(k)}
                   className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors whitespace-nowrap shrink-0 ${activeTab === k
-                    ? 'bg-maysar-cream border-maysar-cream text-maysar-green'
-                    : 'bg-maysar-deep text-maysar-cream border-[#c4a46a]/35 hover:border-maysar-cream/60'
+                    ? 'bg-maysar-green border-maysar-green text-maysar-cream'
+                    : 'bg-maysar-cream text-maysar-deep border-[#c4a46a]/45 hover:border-maysar-green/60'
                     }`}
                 >
                   {lbl}
@@ -468,8 +467,8 @@ export default function ProjectDetailPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
               {(project.specs?.length ? project.specs : ['وحدات مستقلة', 'عوازل معتمدة', 'كراج خاص']).map((s, i) => (
                 <Reveal key={i} delay={getStaggerDelay(i, 100)} direction={i % 2 === 0 ? 'left' : 'right'}>
-                  <div className="h-full p-5 rounded-3xl bg-maysar-cream border border-[#c4a46a]/35 flex items-center gap-3 text-maysar-deep shadow-xs">
-                    <div className="w-10 h-10 rounded-2xl bg-maysar-green text-maysar-cream flex items-center justify-center shrink-0">
+                  <div className="h-full p-5 rounded-3xl bg-maysar-green border border-[#c4a46a]/35 flex items-center gap-3 text-maysar-cream shadow-xs">
+                    <div className="w-10 h-10 rounded-2xl bg-maysar-deep text-maysar-cream flex items-center justify-center shrink-0">
                       <CheckCircle2 className="w-4 h-4" />
                     </div>
                     <span className="font-medium">{s}</span>
@@ -483,10 +482,10 @@ export default function ProjectDetailPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
               {(project.guarantees || []).map((g, i) => (
                 <Reveal key={i} delay={getStaggerDelay(i, 100)} direction={i % 2 === 0 ? 'left' : 'right'}>
-                  <div className="h-full p-6 rounded-3xl bg-maysar-cream border border-[#c4a46a]/35 space-y-1.5 shadow-xs">
-                    <span className="font-semibold text-maysar-green font-display text-sm block">{g.title || '—'}</span>
-                    <span className="text-maysar-deep font-bold block">{g.duration || '—'}</span>
-                    <span className="text-maysar-deep/75 text-[11px] block">{g.details || '—'}</span>
+                  <div className="h-full p-6 rounded-3xl bg-maysar-green border border-[#c4a46a]/35 space-y-1.5 shadow-xs">
+                    <span className="font-semibold text-maysar-cream font-display text-sm block">{g.title || '—'}</span>
+                    <span className="text-maysar-gold font-bold block">{g.duration || '—'}</span>
+                    <span className="text-maysar-cream/75 text-[11px] block">{g.details || '—'}</span>
                   </div>
                 </Reveal>
               ))}
@@ -497,8 +496,8 @@ export default function ProjectDetailPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               {(project.afterSales || []).map((a, i) => (
                 <Reveal key={i} delay={getStaggerDelay(i, 100)} direction={i % 2 === 0 ? 'left' : 'right'}>
-                  <div className="h-full p-5 rounded-3xl bg-maysar-cream border border-[#c4a46a]/35 flex items-center gap-3 text-maysar-deep shadow-xs">
-                    <div className="w-10 h-10 rounded-2xl bg-maysar-green text-maysar-cream flex items-center justify-center shrink-0">
+                  <div className="h-full p-5 rounded-3xl bg-maysar-green border border-[#c4a46a]/35 flex items-center gap-3 text-maysar-cream shadow-xs">
+                    <div className="w-10 h-10 rounded-2xl bg-maysar-deep text-maysar-cream flex items-center justify-center shrink-0">
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     <span className="font-medium">{a}</span>
@@ -510,18 +509,18 @@ export default function ProjectDetailPage() {
         </div>
       </section>
 
-      {/* 6. Booking Section (Deep Green Band Wrapping Cream Booking Card) */}
+      {/* 6. Booking Section (Cream Band Wrapping Booking Card) */}
       <section
         id="booking"
         ref={bookingSectionRef}
-        className="py-20 md:py-28 pb-24 sm:pb-28 bg-maysar-deep text-maysar-cream scroll-mt-28 overflow-hidden"
+        className="py-20 md:py-28 pb-24 sm:pb-28 bg-maysar-cream text-maysar-deep scroll-mt-28 overflow-hidden"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
           <Reveal direction="up" className="text-center space-y-3">
-            <h2 className="text-2xl sm:text-4xl font-semibold font-display text-maysar-gold leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold font-display text-maysar-green leading-tight">
               حجز معاينة في {project.name || '—'}
             </h2>
-            <p className="text-xs sm:text-sm text-maysar-cream/85">
+            <p className="text-xs sm:text-sm text-maysar-deep/80">
               سجل اهتمامك وسيتم التواصل معك من قبل مستشار المبيعات المسؤول.
             </p>
           </Reveal>

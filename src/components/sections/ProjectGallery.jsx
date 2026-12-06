@@ -10,6 +10,10 @@ const defaultGallery = [
   { url: '/images/shamkha/masterplan.webp', title: 'المخطط العام للمشروع', category: 'masterplan' },
 ];
 
+const isMasterplanImage = (image) =>
+  image?.category === 'masterplan' ||
+  (typeof image?.url === 'string' && image.url.includes('masterplan'));
+
 export default function ProjectGallery({ settings }) {
   const rawList = Array.isArray(settings?.galleryImages) && settings.galleryImages.length > 0
     ? settings.galleryImages
@@ -21,15 +25,32 @@ export default function ProjectGallery({ settings }) {
       : { url: img?.url || '', title: img?.title || '', category: img?.category || 'interior' }
   ).filter((img) => Boolean(img.url));
 
+  const filters = [
+    { id: 'all', label: 'الكل', hasImages: images.length > 0 },
+    { id: 'exterior', label: 'واجهات', hasImages: images.some((img) => !isMasterplanImage(img) && img.category === 'exterior') },
+    { id: 'interior', label: 'داخلي', hasImages: images.some((img) => !isMasterplanImage(img) && img.category === 'interior') },
+    { id: 'finishes', label: 'تشطيبات', hasImages: images.some((img) => !isMasterplanImage(img) && img.category === 'finishes') },
+  ].filter((filter) => filter.hasImages);
+
+  const [activeFilter, setActiveFilter] = useState('all');
   const [activeIdx, setActiveIdx] = useState(null);
 
+  const filteredImages = activeFilter === 'all'
+    ? images
+    : images.filter((img) => !isMasterplanImage(img) && img.category === activeFilter);
+
+  const handleFilterChange = (filter) => {
+    setActiveIdx(null);
+    setActiveFilter(filter);
+  };
+
   const handlePrev = useCallback(() => {
-    setActiveIdx((prev) => (prev > 0 ? prev - 1 : images.length - 1));
-  }, [images.length]);
+    setActiveIdx((prev) => (prev > 0 ? prev - 1 : filteredImages.length - 1));
+  }, [filteredImages.length]);
 
   const handleNext = useCallback(() => {
-    setActiveIdx((prev) => (prev < images.length - 1 ? prev + 1 : 0));
-  }, [images.length]);
+    setActiveIdx((prev) => (prev < filteredImages.length - 1 ? prev + 1 : 0));
+  }, [filteredImages.length]);
 
   useEffect(() => {
     if (activeIdx === null) return;
@@ -58,9 +79,29 @@ export default function ProjectGallery({ settings }) {
           </p>
         </div>
 
+        {filters.length > 0 && (
+          <div className="flex flex-wrap justify-center gap-2 mb-7" role="group" aria-label="تصفية صور المشروع">
+            {filters.map((filter) => (
+              <button
+                key={filter.id}
+                type="button"
+                aria-pressed={activeFilter === filter.id}
+                onClick={() => handleFilterChange(filter.id)}
+                className={`px-4 py-2 rounded-full border text-xs font-bold transition-colors ${
+                  activeFilter === filter.id
+                    ? 'bg-maysar-green text-maysar-cream border-maysar-green'
+                    : 'bg-white text-maysar-green border-slate-200 hover:border-maysar-green'
+                }`}
+              >
+                {filter.label}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {images.map((img, idx) => {
-            const isMasterplan = img?.category === 'masterplan' || img?.url?.includes('masterplan');
+          {filteredImages.map((img, idx) => {
+            const isMasterplan = isMasterplanImage(img);
             return (
               <div
                 key={img.url || idx}
@@ -97,7 +138,7 @@ export default function ProjectGallery({ settings }) {
         </div>
       </div>
 
-      {activeIdx !== null && images[activeIdx] && (
+      {activeIdx !== null && filteredImages[activeIdx] && (
         <div
           className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveIdx(null)}
@@ -107,10 +148,10 @@ export default function ProjectGallery({ settings }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between p-3.5 border-b border-white/10 text-white">
-              <span className="text-xs font-bold font-heading">{images[activeIdx].title}</span>
+              <span className="text-xs font-bold font-heading">{filteredImages[activeIdx].title}</span>
               <div className="flex items-center gap-3">
                 <span className="text-xs text-slate-400 font-mono">
-                  {activeIdx + 1} / {images.length}
+                  {activeIdx + 1} / {filteredImages.length}
                 </span>
                 <button
                   onClick={() => setActiveIdx(null)}
@@ -124,8 +165,8 @@ export default function ProjectGallery({ settings }) {
 
             <div className="relative max-h-[75vh] flex items-center justify-center bg-black p-2">
               <img
-                src={images[activeIdx].url}
-                alt={images[activeIdx].title}
+                src={filteredImages[activeIdx].url}
+                alt={filteredImages[activeIdx].title}
                 className="max-h-[70vh] w-auto max-w-full object-contain"
               />
               <button

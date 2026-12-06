@@ -120,14 +120,14 @@ export default function HomeServices({ settings = null }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Centered Header */}
         <Reveal delay={0} direction="up" className="text-center max-w-2xl mx-auto space-y-3 bg-maysar-green rounded-3xl p-6 sm:p-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-deep border border-[#c4a46a]/40 text-xs font-bold text-maysar-green">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maysar-deep border border-[#c4a46a]/40 text-xs font-bold text-maysar-gold">
             <Compass className="w-3.5 h-3.5 text-maysar-gold" />
             <span>مجالات الاختصاص والتطوير</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-semibold font-display text-maysar-gold leading-tight">
             خدماتنا في التطوير العقاري
           </h2>
-          <p className="text-xs sm:text-sm text-maysar-deep/75 leading-relaxed font-normal">
+          <p className="text-xs sm:text-sm text-maysar-cream/85 leading-relaxed font-normal">
             نقدم حلولاً متكاملة ترتكز على الخبرة الإنشائية العميقة والشراكات المعتمدة لنلبي تطلعات التملك والاستثمار السكني الواعد.
           </p>
         </Reveal>
