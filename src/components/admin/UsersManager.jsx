@@ -20,9 +20,11 @@ export default function UsersManager() {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [editingUser, setEditingUser] = useState(null);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [form, setForm] = useState({ name: '', email: '', phone: '+966', password: '', role: 'sales' });
+  const [editForm, setEditForm] = useState({ name: '', phone: '+966', role: 'sales' });
 
   const loadUsers = async () => {
     try {
@@ -39,7 +41,46 @@ export default function UsersManager() {
 
   useEffect(() => { loadUsers(); }, []);
 
+  const handleOpenEdit = (targetUser) => {
+    setError(null);
+    setEditingUser(targetUser);
+    setEditForm({
+      name: targetUser.name || '',
+      phone: targetUser.phone || '+966',
+      role: targetUser.role || 'sales',
+    });
+  };
+
+  const handleUpdateUser = async (e) => {
+    e.preventDefault();
+    if (!editingUser) return;
+
+    const isEditingSelf = String(editingUser.id) === String(currentUser?.id);
+    const cleanPhone = editForm.phone ? String(editForm.phone).replace(/[\s\-()]/g, '') : null;
+    const updates = { name: editForm.name.trim(), phone: cleanPhone };
+    if (!isEditingSelf) updates.role = editForm.role;
+
+    try {
+      setActionLoading(true);
+      setError(null);
+      const res = await updateAdminUser(editingUser.id, updates);
+      if (!res?.user) throw new Error('تعذر استرجاع بيانات المستخدم بعد التحديث.');
+      setUsers((prev) => prev.map((u) => (u.id === editingUser.id ? { ...u, ...res.user } : u)));
+      setEditingUser(null);
+      setSuccess(`تم تحديث بيانات ${res.user.name}.`);
+      setTimeout(() => setSuccess(null), 3000);
+    } catch (err) {
+      setError(err.message || 'تعذر تحديث بيانات المستخدم.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
   const handleToggleActive = async (targetUser) => {
+    if (String(targetUser.id) === String(currentUser?.id)) {
+      setError('لا يمكنك تعطيل حسابك الشخصي.');
+      return;
+    }
     if (targetUser.role === 'super_admin' && !isSuperAdmin) {
       alert('لا يمكن تعديل حساب مالك النظام.');
       return;
@@ -135,6 +176,7 @@ export default function UsersManager() {
               {users.map((u) => {
                 const b = ROLE_BADGES[u.role] || ROLE_BADGES.sales;
                 const canModify = isSuperAdmin || u.role !== 'super_admin';
+                const isCurrentUser = String(u.id) === String(currentUser?.id);
                 return (
                   <tr key={u.id} className="hover:bg-slate-50/75 transition">
                     <td className="py-3 px-4">
@@ -153,13 +195,30 @@ export default function UsersManager() {
                       </span>
                     </td>
                     <td className="py-3 px-4 text-center whitespace-nowrap">
-                      {canModify ? (
-                        <button onClick={() => handleToggleActive(u)} disabled={actionLoading} className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${u.isActive ? 'border-rose-200 text-rose-700 hover:bg-rose-50' : 'border-emerald-200 text-emerald-800 hover:bg-emerald-50'}`}>
+                      <div className="flex flex-col items-center gap-1">
+                        <div className="flex items-center justify-center gap-1.5">
+                          <button
+                            onClick={() => handleOpenEdit(u)}
+                            disabled={actionLoading || !canModify}
+                            title={!canModify ? 'لا يمكن تعديل حساب مالك النظام.' : undefined}
+                            className="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-sky-200 text-sky-800 hover:bg-sky-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                          >
+                            تعديل
+                          </button>
+                          <button
+                            onClick={() => handleToggleActive(u)}
+                            disabled={actionLoading || !canModify || isCurrentUser}
+                            className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border transition disabled:opacity-50 disabled:cursor-not-allowed ${u.isActive ? 'border-rose-200 text-rose-700 hover:bg-rose-50' : 'border-emerald-200 text-emerald-800 hover:bg-emerald-50'}`}
+                          >
                           {u.isActive ? 'تعطيل' : 'تفعيل'}
-                        </button>
-                      ) : (
-                        <span className="text-[10px] text-slate-400">محمي</span>
-                      )}
+                          </button>
+                        </div>
+                        {(isCurrentUser || !canModify) && (
+                          <span className="text-[9px] text-slate-400 whitespace-normal">
+                            {isCurrentUser ? 'لا يمكنك تغيير دورك أو تعطيل حسابك.' : 'حساب مالك النظام محمي.'}
+                          </span>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 );
@@ -197,7 +256,7 @@ export default function UsersManager() {
                   <option value="receptionist">استقبال</option>
                   <option value="editor">محرر محتوى ووحدات</option>
                   <option value="admin">مدير</option>
-                  {isSuperAdmin && <option value="super_admin">مالك النظام</option>}
+                  {editingUser.role === 'super_admin' && <option value="super_admin" disabled>مالك النظام</option>}
                 </select>
               </div>
               <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
@@ -205,6 +264,56 @@ export default function UsersManager() {
                   {actionLoading ? 'جاري الحفظ...' : 'حفظ المستخدم'}
                 </button>
                 <button type="button" onClick={() => setShowAddModal(false)} className="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">
+                  إلغاء
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {editingUser && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 sm:p-6 shadow-xl relative text-slate-900">
+            <h3 className="text-sm font-bold font-heading text-slate-900 mb-3">تعديل بيانات المستخدم</h3>
+            <form onSubmit={handleUpdateUser} className="space-y-3 text-xs">
+              <div>
+                <label className="text-slate-700 font-bold block mb-1">الاسم الكامل *</label>
+                <input
+                  type="text"
+                  required
+                  value={editForm.name}
+                  onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-800"
+                />
+              </div>
+              <div>
+                <label className="text-slate-700 font-bold block mb-1">رقم الجوال (واتساب)</label>
+                <PhoneInputWithCountry value={editForm.phone} onChange={(p) => setEditForm({ ...editForm, phone: p })} />
+              </div>
+              <div>
+                <label className="text-slate-700 font-bold block mb-1">الدور الوظيفي *</label>
+                <select
+                  value={editForm.role}
+                  onChange={(e) => setEditForm({ ...editForm, role: e.target.value })}
+                  disabled={String(editingUser.id) === String(currentUser?.id)}
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-800 disabled:bg-slate-100 disabled:text-slate-500"
+                >
+                  <option value="sales">مستشار مبيعات</option>
+                  <option value="receptionist">استقبال</option>
+                  <option value="editor">محرر محتوى ووحدات</option>
+                  <option value="admin">مدير</option>
+                  {isSuperAdmin && <option value="super_admin">مالك النظام</option>}
+                </select>
+                {String(editingUser.id) === String(currentUser?.id) && (
+                  <p className="text-[10px] text-slate-500 mt-1">لا يمكنك تغيير دورك أو تعطيل حسابك.</p>
+                )}
+              </div>
+              <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                <button type="submit" disabled={actionLoading} className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold transition shadow-xs disabled:opacity-60">
+                  {actionLoading ? 'جاري الحفظ...' : 'حفظ التعديلات'}
+                </button>
+                <button type="button" onClick={() => setEditingUser(null)} className="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">
                   إلغاء
                 </button>
               </div>
