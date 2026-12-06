@@ -8,7 +8,7 @@ import PageHero from '../components/sections/PageHero.jsx';
 import { createLead, fetchSiteSettings } from '../services/api.js';
 import { brand } from '../data/projectData.js';
 
-export default function ContactPage() {
+export default function ContactPage({ navigationSettings = null }) {
   const [form, setForm] = useState({
     fullName: '',
     phone: '',
@@ -83,7 +83,7 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-maysar-cream text-maysar-deep flex flex-col font-sans" dir="rtl">
-      <Navbar />
+      <Navbar settings={navigationSettings} />
 
       {/* 1. Hero (Centered Dark Green Band matching Home Hero) */}
       <PageHero
@@ -231,7 +231,7 @@ export default function ContactPage() {
         </section>
       </main>
 
-      <Footer />
+      <Footer settings={navigationSettings} />
       <FloatingWhatsApp />
     </div>
   );

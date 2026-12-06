@@ -6,7 +6,7 @@ import Footer from '../components/layout/Footer.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
 import { fetchSiteSettings } from '../services/api.js';
 
-export default function NotFoundPage() {
+export default function NotFoundPage({ navigationSettings = null }) {
   const [settings, setSettings] = useState(null);
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function NotFoundPage() {
 
   return (
     <div className="min-h-screen bg-maysar-cream text-maysar-deep flex flex-col font-sans" dir="rtl">
-      <Navbar settings={settings} />
+      <Navbar settings={navigationSettings} />
       <main className="flex-1 flex items-center justify-center px-4 py-20">
         <Reveal className="max-w-lg w-full rounded-3xl overflow-hidden border border-maysar-deep/10 shadow-sm">
           <div className="bg-[#243127] text-maysar-cream px-8 pt-10 pb-8 text-center space-y-3">
@@ -58,7 +58,7 @@ export default function NotFoundPage() {
           </div>
         </Reveal>
       </main>
-      <Footer />
+      <Footer settings={navigationSettings} />
     </div>
   );
 }

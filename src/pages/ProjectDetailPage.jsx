@@ -107,7 +107,7 @@ function normalizeModel(raw, isShamkhaProject) {
   };
 }
 
-export default function ProjectDetailPage() {
+export default function ProjectDetailPage({ navigationSettings = null }) {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
   const requestedModel = searchParams.get('model');
@@ -243,7 +243,7 @@ export default function ProjectDetailPage() {
   if (!project) {
     return (
       <div className="min-h-screen bg-maysar-cream text-maysar-deep flex flex-col justify-between font-sans" dir="rtl">
-        <Navbar />
+        <Navbar settings={navigationSettings} />
         <div className="max-w-md mx-auto text-center py-24 space-y-4 px-4">
           <div className="p-8 rounded-3xl bg-maysar-green text-maysar-cream border border-[#c4a46a]/35 space-y-4">
             <h1 className="text-xl font-semibold text-maysar-gold font-display">المشروع غير موجود</h1>
@@ -257,7 +257,7 @@ export default function ProjectDetailPage() {
             </Link>
           </div>
         </div>
-        <Footer />
+        <Footer settings={navigationSettings} />
       </div>
     );
   }
@@ -284,7 +284,7 @@ export default function ProjectDetailPage() {
 
   return (
     <div className="min-h-screen bg-maysar-cream text-maysar-deep flex flex-col font-sans" dir="rtl">
-      <Navbar />
+      <Navbar settings={navigationSettings} />
 
       {/* 1. Full-Bleed Hero with Subtle Slow Zoom & Staggered Caption */}
       <section
@@ -537,7 +537,7 @@ export default function ProjectDetailPage() {
         </div>
       </section>
 
-      <Footer />
+      <Footer settings={navigationSettings} />
       <FloatingWhatsApp whatsappNumber={project.whatsappNumber} projectName={project.name} />
 
       {/* 7. Sticky Bottom CTA Bar (Shown only after scrolling past Hero; hidden while Booking Form or Lightbox is active) */}

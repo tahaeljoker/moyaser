@@ -17,7 +17,7 @@ const STATUS_LABELS = {
   cancelled: 'ملغي',
 };
 
-export default function MaintenancePage() {
+export default function MaintenancePage({ navigationSettings = null }) {
   const [form, setForm] = useState({ unitNumber: '', customerName: '', customerPhone: '', description: '' });
   const [attachments, setAttachments] = useState([]);
   const [uploading, setUploading] = useState(false);
@@ -124,7 +124,7 @@ export default function MaintenancePage() {
 
   return (
     <div className="min-h-screen bg-maysar-cream text-maysar-deep flex flex-col font-sans" dir="rtl">
-      <Navbar />
+      <Navbar settings={navigationSettings} />
 
       {/* 1. Hero (Centered Dark Green Band matching Home Hero) */}
       <PageHero
@@ -305,7 +305,7 @@ export default function MaintenancePage() {
         </section>
       </main>
 
-      <Footer />
+      <Footer settings={navigationSettings} />
       <FloatingWhatsApp />
     </div>
   );

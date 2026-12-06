@@ -39,7 +39,7 @@ const servicesList = [
   },
 ];
 
-export default function ServicesPage() {
+export default function ServicesPage({ navigationSettings = null }) {
   const [settings, setSettings] = useState(null);
 
   useEffect(() => {
@@ -65,7 +65,7 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen bg-maysar-cream text-maysar-deep flex flex-col font-sans" dir="rtl">
-      <Navbar settings={settings} />
+      <Navbar settings={navigationSettings} />
 
       {/* 1. Hero (Centered Dark Green Band matching Home Hero) */}
       <PageHero
@@ -131,7 +131,7 @@ export default function ServicesPage() {
         />
       </main>
 
-      <Footer settings={settings} />
+      <Footer settings={navigationSettings} />
       <FloatingWhatsApp />
     </div>
   );

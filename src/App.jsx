@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import ErrorBoundary from './components/ui/ErrorBoundary.jsx';
@@ -13,8 +14,28 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import AdminLogin from './components/admin/AdminLogin.jsx';
 import AdminDashboard from './components/admin/AdminDashboard.jsx';
 import ProtectedRoute from './components/admin/ProtectedRoute.jsx';
+import { fetchSiteSettings } from './services/api.js';
+
+let siteSettingsRequest;
+
+function getSiteSettingsRequest() {
+  if (!siteSettingsRequest) siteSettingsRequest = fetchSiteSettings();
+  return siteSettingsRequest;
+}
 
 export default function App() {
+  const [settings, setSettings] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    getSiteSettingsRequest()
+      .then((res) => {
+        if (active && res?.data) setSettings(res.data);
+      })
+      .catch((error) => console.error('[App] Failed to load site settings:', error));
+    return () => { active = false; };
+  }, []);
+
   return (
     <ErrorBoundary>
       <AuthProvider>
@@ -22,13 +43,13 @@ export default function App() {
           <ScrollToTop />
           <Routes>
             {/* Public Corporate Multi-Page Application */}
-            <Route path="/" element={<HomePage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/maintenance" element={<MaintenancePage />} />
+            <Route path="/" element={<HomePage navigationSettings={settings} />} />
+            <Route path="/projects" element={<ProjectsPage navigationSettings={settings} />} />
+            <Route path="/projects/:slug" element={<ProjectDetailPage navigationSettings={settings} />} />
+            <Route path="/about" element={<AboutPage navigationSettings={settings} />} />
+            <Route path="/services" element={<ServicesPage navigationSettings={settings} />} />
+            <Route path="/contact" element={<ContactPage navigationSettings={settings} />} />
+            <Route path="/maintenance" element={<MaintenancePage navigationSettings={settings} />} />
 
             {/* Admin & Sales Portal */}
             <Route path="/login" element={<Navigate to="/admin/login" replace />} />
@@ -51,7 +72,7 @@ export default function App() {
             />
 
             {/* 404 Not Found */}
-            <Route path="*" element={<NotFoundPage />} />
+            <Route path="*" element={<NotFoundPage navigationSettings={settings} />} />
           </Routes>
         </BrowserRouter>
       </AuthProvider>

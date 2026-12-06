@@ -11,7 +11,7 @@ import HomeContactCta from '../components/sections/HomeContactCta.jsx';
 import FloatingWhatsApp from '../components/ui/FloatingWhatsApp.jsx';
 import { fetchModels, fetchProjects, fetchSiteSettings, fetchUnits } from '../services/api.js';
 
-export default function HomePage() {
+export default function HomePage({ navigationSettings = null }) {
   const [projects, setProjects] = useState([]);
   const [modelsCount, setModelsCount] = useState(null);
   const [unitsCount, setUnitsCount] = useState(null);
@@ -42,7 +42,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-maysar-cream text-maysar-deep flex flex-col font-sans" dir="rtl">
-      <Navbar settings={settings} />
+      <Navbar settings={navigationSettings} />
 
       {/* 1. Dark Green Hero (Band 1) */}
       <Hero settings={settings} />
@@ -72,7 +72,7 @@ export default function HomePage() {
       <HomeContactCta settings={settings} />
 
       {/* 8. Dark Green Footer (Band 2) */}
-      <Footer settings={settings} />
+      <Footer settings={navigationSettings} />
       <FloatingWhatsApp whatsappNumber={settings?.whatsappNumber} />
     </div>
   );

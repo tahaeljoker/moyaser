@@ -2,19 +2,19 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowLeft, Building2 } from 'lucide-react';
 import { brand } from '../../data/projectData.js';
-import { fetchSiteSettings } from '../../services/api.js';
 
-const navItems = [
+const NAV_LINKS = [
   { to: '/', label: 'الرئيسية' },
   { to: '/projects', label: 'مشاريعنا' },
   { to: '/about', label: 'من نحن' },
   { to: '/services', label: 'خدماتنا' },
   { to: '/contact', label: 'تواصل معنا' },
+  { to: '/maintenance', label: 'طلب صيانة' },
 ];
 
 export function getNavigationItems(settings) {
   const links = settings?.siteContent?.navbarLinks;
-  const validLinks = Array.isArray(links)
+  const dashboardLinks = Array.isArray(links)
     ? links
       .map((link) => ({
         label: typeof link?.label === 'string' ? link.label.trim() : typeof link?.text === 'string' ? link.text.trim() : '',
@@ -22,31 +22,31 @@ export function getNavigationItems(settings) {
       }))
       .filter((link) => link.label && link.to)
     : [];
-  return validLinks.length > 0 ? validLinks : navItems;
+  const uniqueLinks = dashboardLinks.filter(
+    (link, index) => dashboardLinks.findIndex((candidate) => candidate.to === link.to) === index
+  );
+  if (uniqueLinks.length === 0) return NAV_LINKS;
+
+  const defaultPaths = new Set(NAV_LINKS.map((link) => link.to));
+  const dashboardPaths = new Set(uniqueLinks.map((link) => link.to));
+  const dashboardOverrides = uniqueLinks
+    .filter((link) => defaultPaths.has(link.to))
+    .map((link) => ({ ...NAV_LINKS.find((item) => item.to === link.to), label: link.label }));
+  const remainingDefaults = NAV_LINKS.filter((link) => !dashboardPaths.has(link.to));
+  const dashboardOnly = uniqueLinks.filter((link) => !defaultPaths.has(link.to));
+  return [...dashboardOverrides, ...remainingDefaults, ...dashboardOnly];
 }
 
 export default function Navbar({ settings = null }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
-  const [fetchedSettings, setFetchedSettings] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(null);
   const [pill, setPill] = useState({ left: 0, width: 0, visible: false });
   const linkRefs = useRef([]);
   const { pathname } = useLocation();
 
-  useEffect(() => {
-    if (settings) return undefined;
-    let active = true;
-    fetchSiteSettings()
-      .then((res) => {
-        if (active && res?.data) setFetchedSettings(res.data);
-      })
-      .catch((err) => console.error('[Navbar] Failed to load site settings:', err));
-    return () => { active = false; };
-  }, [settings]);
-
-  const activeNavItems = getNavigationItems(settings || fetchedSettings);
+  const activeNavItems = getNavigationItems(settings);
   const sc = settings?.siteContent;
   const rawLogoPath = typeof sc?.logoPath === 'string' ? sc.logoPath.trim() : '';
   const logoSrc = rawLogoPath && rawLogoPath !== '/brand/brand-logo.png' ? rawLogoPath : brand.logo;
@@ -132,7 +132,7 @@ export default function Navbar({ settings = null }) {
                 to={item.to}
                 ref={(el) => { linkRefs.current[idx] = el; }}
                 onMouseEnter={() => setHoveredIdx(idx)}
-                className="relative z-10 px-[18px] py-[10px] text-[15px] font-bold text-[#0a2e23] whitespace-nowrap transition-colors duration-200"
+                className="relative z-10 px-[18px] lg:px-3 xl:px-[18px] py-[10px] text-[15px] font-bold text-[#0a2e23] whitespace-nowrap transition-colors duration-200"
               >
                 {item.label}
               </NavLink>

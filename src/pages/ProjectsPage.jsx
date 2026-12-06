@@ -10,7 +10,7 @@ import ProjectsFilterBar from '../components/projects/ProjectsFilterBar.jsx';
 import ProjectCard from '../components/projects/ProjectCard.jsx';
 import { fetchProjects, fetchSiteSettings } from '../services/api.js';
 
-export default function ProjectsPage() {
+export default function ProjectsPage({ navigationSettings = null }) {
   const [projects, setProjects] = useState([]);
   const [settings, setSettings] = useState(null);
   const [activeStatus, setActiveStatus] = useState('all');
@@ -49,7 +49,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen bg-maysar-cream text-maysar-deep flex flex-col font-sans" dir="rtl">
-      <Navbar />
+      <Navbar settings={navigationSettings} />
 
       {/* Architectural Header (Single Dark Green Band) + Floating Stat Bar */}
       <ProjectsHeader projectCount={loading ? null : projects.length} settings={settings} />
@@ -121,7 +121,7 @@ export default function ProjectsPage() {
         />
       </main>
 
-      <Footer settings={settings} />
+      <Footer settings={navigationSettings} />
       <FloatingWhatsApp />
     </div>
   );

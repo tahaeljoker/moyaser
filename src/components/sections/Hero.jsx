@@ -12,8 +12,8 @@ export default function Hero({ settings = null }) {
   const sc = settings?.siteContent;
   const pickStr = (v, fb) => (typeof v === 'string' && v.trim() ? v.trim() : fb);
   const heroEyebrow = pickStr(sc?.heroEyebrow, 'ميسر للتطوير العقاري');
-  const heroTitleLine1 = pickStr(sc?.heroTitleLine1, 'مجتمعات سكنية مستقلة');
-  const heroTitleLine2 = pickStr(sc?.heroTitleLine2, 'بالمنطقة الشرقية');
+  const heroTitleLine1 = pickStr(sc?.heroTitleLine1, 'ميسر اسم تثق فيه في');
+  const heroTitleLine2 = pickStr(sc?.heroTitleLine2, 'عالم العقار');
   const heroCtaPrimary = pickStr(sc?.heroCtaPrimary, 'استكشف مشاريعنا ←');
   const heroCtaSecondary = pickStr(sc?.heroCtaSecondary, 'احجز معاينة');
 
@@ -28,7 +28,7 @@ export default function Hero({ settings = null }) {
         viewBox="0 0 431 549"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="pointer-events-none select-none absolute top-1/2 left-1/2 mt-5 lg:mt-[90px] -translate-x-1/2 -translate-y-1/2 h-[290px] sm:h-[380px] lg:h-[460px] w-auto z-0"
+        className="pointer-events-none select-none absolute top-[42%] left-1/2 mt-[-20px] lg:mt-[35px] -translate-x-1/2 -translate-y-1/2 h-[290px] sm:h-[380px] lg:h-[460px] w-auto z-0"
       >
         {/* Outer Frame */}
         <path
@@ -54,16 +54,10 @@ export default function Hero({ settings = null }) {
           className={`relative -top-3 lg:-top-6 inline-flex items-center justify-center px-4 py-1.5 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
         >
-          <span
-            role="img"
-            aria-label={heroEyebrow}
-            className="block w-[176px] h-[85px] sm:w-[204px] sm:h-[99px] shrink-0"
-            style={{
-              backgroundImage: 'url(/brand/brand-logo.png)',
-              backgroundRepeat: 'no-repeat',
-              backgroundPosition: 'bottom center',
-              backgroundSize: '100% auto',
-            }}
+          <img
+            src="/brand/brand-logo.png"
+            alt={heroEyebrow}
+            className="block w-[132px] sm:w-[156px] h-auto"
           />
         </div>
 

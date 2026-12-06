@@ -1,25 +1,11 @@
 import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import Reveal from '../ui/Reveal.jsx';
 import { brand } from '../../data/projectData.js';
-import { fetchSiteSettings } from '../../services/api.js';
 import { getNavigationItems } from './Navbar.jsx';
 
 export default function Footer({ settings = null }) {
-  const [fetchedSettings, setFetchedSettings] = useState(null);
-  useEffect(() => {
-    if (settings) return undefined;
-    let active = true;
-    fetchSiteSettings()
-      .then((res) => {
-        if (active && res?.data) setFetchedSettings(res.data);
-      })
-      .catch((err) => console.error('[Footer] Failed to load site settings:', err));
-    return () => { active = false; };
-  }, [settings]);
-
-  const navigationItems = getNavigationItems(settings || fetchedSettings);
+  const navigationItems = getNavigationItems(settings);
   const phone = settings?.phoneNumber || brand.phoneDisplay;
   const waNumber = settings?.whatsappNumber || brand.whatsapp;
   const waUrl = `https://api.whatsapp.com/send?phone=${waNumber}&text=${encodeURIComponent('السلام عليكم، أود الاستفسار عن مشاريع شركة مُيسر للتطوير العقاري.')}`;
