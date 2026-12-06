@@ -1,9 +1,25 @@
 import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import Reveal from '../ui/Reveal.jsx';
 import { brand } from '../../data/projectData.js';
+import { fetchSiteSettings } from '../../services/api.js';
+import { getNavigationItems } from './Navbar.jsx';
 
 export default function Footer({ settings = null }) {
+  const [fetchedSettings, setFetchedSettings] = useState(null);
+  useEffect(() => {
+    if (settings) return undefined;
+    let active = true;
+    fetchSiteSettings()
+      .then((res) => {
+        if (active && res?.data) setFetchedSettings(res.data);
+      })
+      .catch((err) => console.error('[Footer] Failed to load site settings:', err));
+    return () => { active = false; };
+  }, [settings]);
+
+  const navigationItems = getNavigationItems(settings || fetchedSettings);
   const phone = settings?.phoneNumber || brand.phoneDisplay;
   const waNumber = settings?.whatsappNumber || brand.whatsapp;
   const waUrl = `https://api.whatsapp.com/send?phone=${waNumber}&text=${encodeURIComponent('السلام عليكم، أود الاستفسار عن مشاريع شركة مُيسر للتطوير العقاري.')}`;
@@ -50,11 +66,9 @@ export default function Footer({ settings = null }) {
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-sm font-semibold text-maysar-gold font-display">روابط سريعة</h4>
             <div className="grid grid-cols-2 gap-2.5 text-xs sm:text-sm text-maysar-cream/80">
-              <Link to="/" className="hover:text-maysar-cream transition">الرئيسية</Link>
-              <Link to="/projects" className="hover:text-maysar-cream transition">مشاريعنا</Link>
-              <Link to="/about" className="hover:text-maysar-cream transition">من نحن</Link>
-              <Link to="/services" className="hover:text-maysar-cream transition">خدماتنا</Link>
-              <Link to="/contact" className="hover:text-maysar-cream transition">تواصل معنا</Link>
+              {navigationItems.map((item) => (
+                <Link key={item.to} to={item.to} className="hover:text-maysar-cream transition">{item.label}</Link>
+              ))}
             </div>
           </div>
         </div>

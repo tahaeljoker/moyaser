@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowLeft, Building2 } from 'lucide-react';
 import { brand } from '../../data/projectData.js';
+import { fetchSiteSettings } from '../../services/api.js';
 
 const navItems = [
   { to: '/', label: 'الرئيسية' },
@@ -11,22 +12,42 @@ const navItems = [
   { to: '/contact', label: 'تواصل معنا' },
 ];
 
+export function getNavigationItems(settings) {
+  const links = settings?.siteContent?.navbarLinks;
+  const validLinks = Array.isArray(links)
+    ? links
+      .map((link) => ({
+        label: typeof link?.label === 'string' ? link.label.trim() : typeof link?.text === 'string' ? link.text.trim() : '',
+        to: typeof link?.to === 'string' ? link.to.trim() : typeof link?.path === 'string' ? link.path.trim() : '',
+      }))
+      .filter((link) => link.label && link.to)
+    : [];
+  return validLinks.length > 0 ? validLinks : navItems;
+}
+
 export default function Navbar({ settings = null }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
+  const [fetchedSettings, setFetchedSettings] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(null);
   const [pill, setPill] = useState({ left: 0, width: 0, visible: false });
   const linkRefs = useRef([]);
   const { pathname } = useLocation();
 
+  useEffect(() => {
+    if (settings) return undefined;
+    let active = true;
+    fetchSiteSettings()
+      .then((res) => {
+        if (active && res?.data) setFetchedSettings(res.data);
+      })
+      .catch((err) => console.error('[Navbar] Failed to load site settings:', err));
+    return () => { active = false; };
+  }, [settings]);
+
+  const activeNavItems = getNavigationItems(settings || fetchedSettings);
   const sc = settings?.siteContent;
-  const validLinks = Array.isArray(sc?.navbarLinks)
-    ? sc.navbarLinks
-      .filter((l) => l && typeof l.label === 'string' && l.label.trim() && typeof l.to === 'string' && l.to.trim())
-      .map((l) => ({ label: l.label.trim(), to: l.to.trim() }))
-    : [];
-  const activeNavItems = validLinks.length > 0 ? validLinks : navItems;
   const rawLogoPath = typeof sc?.logoPath === 'string' ? sc.logoPath.trim() : '';
   const logoSrc = rawLogoPath && rawLogoPath !== '/brand/brand-logo.png' ? rawLogoPath : brand.logo;
 
