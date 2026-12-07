@@ -17,12 +17,14 @@ export default function ProjectCard({ project }) {
     >
       <div className="flex-1 flex flex-col">
         <div className="relative aspect-[16/10] overflow-hidden bg-maysar-deep">
-          <img
-            src={project.heroImageUrl || '/images/shamkha/hero-exterior.webp'}
-            alt={project.name}
-            className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transform-none"
-            loading="lazy"
-          />
+          {project.heroImageUrl && (
+            <img
+              src={project.heroImageUrl}
+              alt={project.name}
+              className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transform-none"
+              loading="lazy"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-maysar-deep/75 via-transparent to-transparent pointer-events-none" />
           <div className="absolute top-4 right-4 z-10">
             <span className={`px-3 py-1 rounded-full text-[11px] font-bold border backdrop-blur-md shadow-xs ${badge.cls}`}>
