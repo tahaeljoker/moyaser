@@ -452,7 +452,7 @@ export default function ProjectDetailPage({ navigationSettings = null }) {
       )}
 
       {vs.gallery !== false && (
-        <ProjectGallery gallery={project.gallery} projectName={project.name} />
+        <ProjectGallery gallery={project.galleryImages || project.gallery || []} projectName={project.name} />
       )}
 
       {vs.location !== false && landmarks.length > 0 && (
