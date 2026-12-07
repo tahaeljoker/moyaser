@@ -11,7 +11,6 @@ export default function Hero({ settings = null }) {
 
   const sc = settings?.siteContent;
   const pickStr = (v, fb) => (typeof v === 'string' && v.trim() ? v.trim() : fb);
-  const heroEyebrow = pickStr(sc?.heroEyebrow, 'ميسر للتطوير العقاري');
   const heroTitleLine1 = pickStr(sc?.heroTitleLine1, 'ميسر اسم تثق فيه في');
   const heroTitleLine2 = pickStr(sc?.heroTitleLine2, 'عالم العقار');
   const heroCtaPrimary = pickStr(sc?.heroCtaPrimary, 'استكشف مشاريعنا ←');
@@ -28,7 +27,7 @@ export default function Hero({ settings = null }) {
         viewBox="0 0 431 549"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="pointer-events-none select-none absolute top-[42%] left-1/2 mt-[-20px] lg:mt-[35px] -translate-x-1/2 -translate-y-1/2 h-[290px] sm:h-[380px] lg:h-[460px] w-auto z-0"
+        className="pointer-events-none select-none absolute top-[42%] left-1/2 mt-[-20px] lg:mt-[35px] -translate-x-1/2 -translate-y-1/2 h-[334px] sm:h-[437px] lg:h-[529px] w-auto z-0"
       >
         {/* Outer Frame */}
         <path
@@ -49,18 +48,6 @@ export default function Hero({ settings = null }) {
 
       {/* Centered Hero Content */}
       <div className="relative z-10 w-full max-w-4xl mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20 flex flex-col items-center text-center">
-        {/* Pill Eyebrow */}
-        <div
-          className={`relative -top-3 lg:-top-6 inline-flex items-center justify-center px-4 py-1.5 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
-        >
-          <img
-            src="/brand/brand-logo.png"
-            alt={heroEyebrow}
-            className="block w-[132px] sm:w-[156px] h-auto"
-          />
-        </div>
-
         {/* Two-Line H1 */}
         <h1
           className={`mt-6 font-display font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-[56px] leading-[1.35] tracking-normal text-[#F8F7F4] transition-all duration-700 delay-150 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
@@ -103,6 +90,20 @@ export default function Hero({ settings = null }) {
             }`}
         >
           <span>{settings?.projectName?.trim() ? `◆ ${settings.projectName.trim()}` : '◆ تاون هاوس الشامخة – الدمام'}</span>
+        </div>
+
+        {/* Bottom Text Wordmark Lockup */}
+        <div
+          dir="ltr"
+          className={`mt-8 flex flex-col items-center text-center transition-all duration-700 delay-[750ms] ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+        >
+          <span className="font-display font-light uppercase text-[34px] sm:text-[40px] lg:text-[44px] leading-none tracking-[0.30em] text-[#c4a46a]">
+            MUYASSAR
+          </span>
+          <span className="mt-2 font-display uppercase text-[13px] tracking-[0.26em] text-[#c4a46a]/95">
+            FOR REAL ESTATE
+          </span>
         </div>
       </div>
     </section>
