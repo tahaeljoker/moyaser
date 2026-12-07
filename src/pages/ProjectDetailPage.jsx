@@ -12,6 +12,7 @@ import ProjectModelsTabs from '../components/projectDetail/ProjectModelsTabs.jsx
 import ProjectGallery from '../components/projectDetail/ProjectGallery.jsx';
 import PlanLightbox from '../components/projectDetail/PlanLightbox.jsx';
 import { groupGuarantees } from '../components/projectDetail/guaranteeGroups.js';
+import { sortUnitsForDisplay } from '../components/projectDetail/unitOrder.js';
 import { fetchProject, fetchModels, fetchUnits } from '../services/api.js';
 import { models as staticModels } from '../data/modelsData.js';
 import { units as staticUnits } from '../data/unitsData.js';
@@ -268,6 +269,7 @@ export default function ProjectDetailPage({ navigationSettings = null }) {
   const projectHeroImage = project.heroImageUrl || project.heroImage || '';
   const guarantees = Array.isArray(project.guarantees) ? project.guarantees.filter(Boolean) : [];
   const groupedGuarantees = groupGuarantees(guarantees);
+  const orderedUnits = sortUnitsForDisplay(units);
   const landmarks = Array.isArray(project.landmarks)
     ? project.landmarks.filter((item) => item && (item.name || item.label))
     : [];
@@ -396,7 +398,7 @@ export default function ProjectDetailPage({ navigationSettings = null }) {
             </Reveal>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
-              {units.map((u, idx) => {
+              {orderedUnits.map((u, idx) => {
                 const isSelected = selectedUnit?.unitCode === u.unitCode;
                 const priceLabel = Number(u.price) > 0
                   ? `${Number(u.price).toLocaleString('en-US')} ر.س`
