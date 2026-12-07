@@ -11,6 +11,7 @@ import ProjectStatsBar from '../components/projectDetail/ProjectStatsBar.jsx';
 import ProjectModelsTabs from '../components/projectDetail/ProjectModelsTabs.jsx';
 import ProjectGallery from '../components/projectDetail/ProjectGallery.jsx';
 import PlanLightbox from '../components/projectDetail/PlanLightbox.jsx';
+import { groupGuarantees } from '../components/projectDetail/guaranteeGroups.js';
 import { fetchProject, fetchModels, fetchUnits } from '../services/api.js';
 import { models as staticModels } from '../data/modelsData.js';
 import { units as staticUnits } from '../data/unitsData.js';
@@ -266,6 +267,7 @@ export default function ProjectDetailPage({ navigationSettings = null }) {
   const vs = project.visibleSections || {};
   const projectHeroImage = project.heroImageUrl || project.heroImage || '';
   const guarantees = Array.isArray(project.guarantees) ? project.guarantees.filter(Boolean) : [];
+  const groupedGuarantees = groupGuarantees(guarantees);
   const landmarks = Array.isArray(project.landmarks)
     ? project.landmarks.filter((item) => item && (item.name || item.label))
     : [];
@@ -542,15 +544,29 @@ export default function ProjectDetailPage({ navigationSettings = null }) {
               )}
 
               {effectiveTab === 'guarantees' && guarantees.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
-                  {guarantees.map((g, i) => (
-                    <Reveal key={i} delay={getStaggerDelay(i, 100)} direction={i % 2 === 0 ? 'left' : 'right'}>
-                      <div className="h-full p-6 rounded-3xl bg-maysar-green border border-[#c4a46a]/35 space-y-1.5 shadow-xs">
-                        <span className="font-semibold text-maysar-cream font-display text-sm block">{typeof g === 'string' ? g : g.title || '—'}</span>
-                        {typeof g !== 'string' && <span className="text-maysar-gold font-bold block">{g.duration || '—'}</span>}
-                        {typeof g !== 'string' && g.details && <span className="text-maysar-cream/75 text-[11px] block">{g.details}</span>}
+                <div className="space-y-10">
+                  {groupedGuarantees.map((group) => (
+                    <div key={group.id} className="space-y-4">
+                      {group.label && (
+                        <Reveal direction="right">
+                          <div className="flex items-center gap-3">
+                            <h3 className="text-sm sm:text-base font-semibold font-display text-maysar-green whitespace-nowrap">{group.label}</h3>
+                            <span className="flex-1 h-px bg-[#c4a46a]/40" />
+                          </div>
+                        </Reveal>
+                      )}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+                        {group.items.map((g, i) => (
+                          <Reveal key={`${group.id}-${i}`} delay={getStaggerDelay(i, 100)} direction={i % 2 === 0 ? 'left' : 'right'}>
+                            <div className="h-full p-6 rounded-3xl bg-maysar-green border border-[#c4a46a]/35 space-y-1.5 shadow-xs">
+                              <span className="font-semibold text-maysar-cream font-display text-sm block">{typeof g === 'string' ? g : g.title || '—'}</span>
+                              {typeof g !== 'string' && <span className="text-maysar-gold font-bold block">{g.duration || '—'}</span>}
+                              {typeof g !== 'string' && g.details && <span className="text-maysar-cream/75 text-[11px] block">{g.details}</span>}
+                            </div>
+                          </Reveal>
+                        ))}
                       </div>
-                    </Reveal>
+                    </div>
                   ))}
                 </div>
               )}

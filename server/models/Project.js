@@ -26,7 +26,7 @@ const projectSchema = new mongoose.Schema(
     valLicense: { type: String, default: '', trim: true },
     landmarks: [{ label: String, minutes: Number, nearby: String }],
     specs: [{ type: String, trim: true }],
-    guarantees: [{ title: String, duration: String, details: String }],
+    guarantees: [{ title: String, duration: String, details: String, group: String }],
     afterSales: [{ type: String, trim: true }],
     visibleSections: {
       models: { type: Boolean, default: true },
