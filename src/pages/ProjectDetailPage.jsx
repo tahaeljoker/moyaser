@@ -9,6 +9,7 @@ import { getStaggerDelay, staggerStageProps, useInViewOnce } from '../components
 import BookingForm from '../components/sections/BookingForm.jsx';
 import ProjectStatsBar from '../components/projectDetail/ProjectStatsBar.jsx';
 import ProjectModelsTabs from '../components/projectDetail/ProjectModelsTabs.jsx';
+import ProjectGallery from '../components/projectDetail/ProjectGallery.jsx';
 import PlanLightbox from '../components/projectDetail/PlanLightbox.jsx';
 import { fetchProject, fetchModels, fetchUnits } from '../services/api.js';
 import { models as staticModels } from '../data/modelsData.js';
@@ -263,6 +264,11 @@ export default function ProjectDetailPage({ navigationSettings = null }) {
   }
 
   const vs = project.visibleSections || {};
+  const projectHeroImage = project.heroImageUrl || project.heroImage || '';
+  const guarantees = Array.isArray(project.guarantees) ? project.guarantees.filter(Boolean) : [];
+  const landmarks = Array.isArray(project.landmarks)
+    ? project.landmarks.filter((item) => item && (item.name || item.label))
+    : [];
   const statusLabel = STATUS_LABELS[project.status] || '—';
   const locationLabel = project.city
     ? `${project.city}${project.district ? ` — ${project.district}` : ''}`
@@ -289,8 +295,15 @@ export default function ProjectDetailPage({ navigationSettings = null }) {
       {/* 1. Full-Bleed Hero with Subtle Slow Zoom & Staggered Caption */}
       <section
         ref={heroSectionRef}
-        className="relative min-h-[380px] sm:min-h-[430px] flex items-center bg-[#243127] text-maysar-cream pt-10 pb-20 sm:pt-14 sm:pb-24 overflow-hidden"
+        style={projectHeroImage ? { backgroundImage: `url("${projectHeroImage}")` } : undefined}
+        className="relative min-h-[380px] sm:min-h-[430px] flex items-center bg-[#243127] bg-cover bg-center text-maysar-cream pt-10 pb-20 sm:pt-14 sm:pb-24 overflow-hidden"
       >
+        {projectHeroImage && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-[#182018]/85 via-[#182018]/65 to-[#182018]/55"
+          />
+        )}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden">
           <img
             src="/brand/brand-logo.png"
@@ -438,76 +451,128 @@ export default function ProjectDetailPage({ navigationSettings = null }) {
         </section>
       )}
 
+      {vs.gallery !== false && (
+        <ProjectGallery gallery={project.gallery} projectName={project.name} />
+      )}
+
+      {vs.location !== false && landmarks.length > 0 && (
+        <section className="py-16 md:py-20 bg-maysar-cream text-maysar-deep border-b border-[#c4a46a]/25 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+            <Reveal direction="right">
+              <h2 className="text-2xl sm:text-3xl font-semibold font-display text-maysar-green">المعالم القريبة</h2>
+            </Reveal>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {landmarks.map((item, index) => {
+                const distance = item.distance !== undefined && item.distance !== null && item.distance !== ''
+                  ? item.distance
+                  : (item.minutes !== undefined && item.minutes !== null ? `${item.minutes} دقيقة` : '');
+                return (
+                  <Reveal key={`${item.name || item.label}-${index}`} delay={getStaggerDelay(index, 80)}>
+                    <div className="h-full p-5 rounded-2xl bg-maysar-green border border-[#c4a46a]/35 flex items-center justify-between gap-3 text-maysar-cream">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <MapPin className="w-4 h-4 text-maysar-gold shrink-0" />
+                        <span className="font-semibold">{item.name || item.label}</span>
+                      </div>
+                      {distance !== '' && <span className="text-xs font-bold text-maysar-gold tabular-nums shrink-0">{distance}</span>}
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 5. Specs, Guarantees & After-Sales Tabs (Cream Band + Staggered Green Cards) */}
-      <section className="py-20 md:py-24 bg-maysar-cream text-maysar-deep border-b border-[#c4a46a]/25 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <Reveal direction="right">
-            <div className="flex items-center gap-2 border-b border-[#c4a46a]/25 pb-3 overflow-x-auto">
-              {[
-                ['specs', 'المواصفات الفنية'],
-                ['guarantees', 'الضمانات المعتمدة'],
-                ['afterSales', 'خدمات ما بعد البيع'],
-              ].map(([k, lbl]) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setActiveTab(k)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors whitespace-nowrap shrink-0 ${activeTab === k
-                    ? 'bg-maysar-green border-maysar-green text-maysar-cream'
-                    : 'bg-maysar-cream text-maysar-deep border-[#c4a46a]/45 hover:border-maysar-green/60'
-                    }`}
-                >
-                  {lbl}
-                </button>
-              ))}
-            </div>
-          </Reveal>
+      {(() => {
+        const specsItems = project.specs?.length
+          ? project.specs
+          : ['وحدات مستقلة', 'عوازل معتمدة', 'كراج خاص'];
+        const afterSalesItems = Array.isArray(project.afterSales)
+          ? project.afterSales.filter(Boolean)
+          : [];
+        const availableTabs = [
+          ...(specsItems.length > 0 ? [['specs', 'المواصفات الفنية']] : []),
+          ...(guarantees.length > 0 ? [['guarantees', 'الضمانات المعتمدة']] : []),
+          ...(vs.afterSales !== false && afterSalesItems.length > 0
+            ? [['afterSales', 'خدمات ما بعد البيع']]
+            : []),
+        ];
+        if (availableTabs.length === 0) return null;
+        const effectiveTab = availableTabs.some(([k]) => k === activeTab)
+          ? activeTab
+          : availableTabs[0][0];
 
-          {activeTab === 'specs' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
-              {(project.specs?.length ? project.specs : ['وحدات مستقلة', 'عوازل معتمدة', 'كراج خاص']).map((s, i) => (
-                <Reveal key={i} delay={getStaggerDelay(i, 100)} direction={i % 2 === 0 ? 'left' : 'right'}>
-                  <div className="h-full p-5 rounded-3xl bg-maysar-green border border-[#c4a46a]/35 flex items-center gap-3 text-maysar-cream shadow-xs">
-                    <div className="w-10 h-10 rounded-2xl bg-maysar-deep text-maysar-cream flex items-center justify-center shrink-0">
-                      <CheckCircle2 className="w-4 h-4" />
-                    </div>
-                    <span className="font-medium">{s}</span>
+        return (
+          <section className="py-20 md:py-24 bg-maysar-cream text-maysar-deep border-b border-[#c4a46a]/25 overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+              {availableTabs.length > 1 && (
+                <Reveal direction="right">
+                  <div className="flex items-center gap-2 border-b border-[#c4a46a]/25 pb-3 overflow-x-auto">
+                    {availableTabs.map(([k, lbl]) => (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => setActiveTab(k)}
+                        className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors whitespace-nowrap shrink-0 ${effectiveTab === k
+                          ? 'bg-maysar-green border-maysar-green text-maysar-cream'
+                          : 'bg-maysar-cream text-maysar-deep border-[#c4a46a]/45 hover:border-maysar-green/60'
+                          }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
                   </div>
                 </Reveal>
-              ))}
-            </div>
-          )}
+              )}
 
-          {activeTab === 'guarantees' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
-              {(project.guarantees || []).map((g, i) => (
-                <Reveal key={i} delay={getStaggerDelay(i, 100)} direction={i % 2 === 0 ? 'left' : 'right'}>
-                  <div className="h-full p-6 rounded-3xl bg-maysar-green border border-[#c4a46a]/35 space-y-1.5 shadow-xs">
-                    <span className="font-semibold text-maysar-cream font-display text-sm block">{g.title || '—'}</span>
-                    <span className="text-maysar-gold font-bold block">{g.duration || '—'}</span>
-                    <span className="text-maysar-cream/75 text-[11px] block">{g.details || '—'}</span>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          )}
+              {effectiveTab === 'specs' && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
+                  {specsItems.map((s, i) => (
+                    <Reveal key={i} delay={getStaggerDelay(i, 100)} direction={i % 2 === 0 ? 'left' : 'right'}>
+                      <div className="h-full p-5 rounded-3xl bg-maysar-green border border-[#c4a46a]/35 flex items-center gap-3 text-maysar-cream shadow-xs">
+                        <div className="w-10 h-10 rounded-2xl bg-maysar-deep text-maysar-cream flex items-center justify-center shrink-0">
+                          <CheckCircle2 className="w-4 h-4" />
+                        </div>
+                        <span className="font-medium">{s}</span>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              )}
 
-          {activeTab === 'afterSales' && (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              {(project.afterSales || []).map((a, i) => (
-                <Reveal key={i} delay={getStaggerDelay(i, 100)} direction={i % 2 === 0 ? 'left' : 'right'}>
-                  <div className="h-full p-5 rounded-3xl bg-maysar-green border border-[#c4a46a]/35 flex items-center gap-3 text-maysar-cream shadow-xs">
-                    <div className="w-10 h-10 rounded-2xl bg-maysar-deep text-maysar-cream flex items-center justify-center shrink-0">
-                      <ShieldCheck className="w-4 h-4" />
-                    </div>
-                    <span className="font-medium">{a}</span>
-                  </div>
-                </Reveal>
-              ))}
+              {effectiveTab === 'guarantees' && guarantees.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+                  {guarantees.map((g, i) => (
+                    <Reveal key={i} delay={getStaggerDelay(i, 100)} direction={i % 2 === 0 ? 'left' : 'right'}>
+                      <div className="h-full p-6 rounded-3xl bg-maysar-green border border-[#c4a46a]/35 space-y-1.5 shadow-xs">
+                        <span className="font-semibold text-maysar-cream font-display text-sm block">{typeof g === 'string' ? g : g.title || '—'}</span>
+                        {typeof g !== 'string' && <span className="text-maysar-gold font-bold block">{g.duration || '—'}</span>}
+                        {typeof g !== 'string' && g.details && <span className="text-maysar-cream/75 text-[11px] block">{g.details}</span>}
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              )}
+
+              {effectiveTab === 'afterSales' && afterSalesItems.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                  {afterSalesItems.map((a, i) => (
+                    <Reveal key={i} delay={getStaggerDelay(i, 100)} direction={i % 2 === 0 ? 'left' : 'right'}>
+                      <div className="h-full p-5 rounded-3xl bg-maysar-green border border-[#c4a46a]/35 flex items-center gap-3 text-maysar-cream shadow-xs">
+                        <div className="w-10 h-10 rounded-2xl bg-maysar-deep text-maysar-cream flex items-center justify-center shrink-0">
+                          <ShieldCheck className="w-4 h-4" />
+                        </div>
+                        <span className="font-medium">{a}</span>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </section>
+          </section>
+        );
+      })()}
 
       {/* 6. Booking Section (Cream Band Wrapping Booking Card) */}
       <section

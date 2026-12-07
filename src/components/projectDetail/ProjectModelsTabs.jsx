@@ -222,7 +222,8 @@ export default function ProjectModelsTabs({
                                   </p>
                                 );
                               }
-                              const isScheduleExpanded = Boolean(expandedSchedules[modelKey]);
+                              const stableModelKey = m.code || m.name || m._id || String(idx);
+                              const isScheduleExpanded = Boolean(expandedSchedules[stableModelKey]);
                               const visibleTiles = isScheduleExpanded ? roomTiles : roomTiles.slice(0, 6);
                               const hasMoreTiles = roomTiles.length > 6;
                               return (
@@ -251,7 +252,7 @@ export default function ProjectModelsTabs({
                                       onClick={() =>
                                         setExpandedSchedules((prev) => ({
                                           ...prev,
-                                          [modelKey]: !prev[modelKey],
+                                          [stableModelKey]: !prev[stableModelKey],
                                         }))
                                       }
                                       className="mt-2.5 w-full flex items-center justify-center gap-1.5 rounded-xl bg-maysar-deep border border-[#c4a46a]/30 hover:border-[#c4a46a]/60 px-3 py-2 text-xs font-semibold text-maysar-gold transition-colors motion-reduce:transition-none"
