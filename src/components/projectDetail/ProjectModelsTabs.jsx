@@ -1,7 +1,26 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Layers, Maximize2, ChevronDown } from 'lucide-react';
 import Reveal from '../ui/Reveal.jsx';
 import { getStaggerDelay, staggerStageProps, useInViewOnce } from '../ui/revealUtils.js';
+
+function parseRoomSchedule(description) {
+  if (typeof description !== 'string' || !description.trim()) return null;
+  const items = description
+    .split(' / ')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (items[0]?.startsWith('المساحة الإجمالية')) {
+    items.shift();
+  }
+  if (items.length < 3) return null;
+  return items.map((item) => {
+    const match = item.match(/^(.*?)\s+(\d+(?:\.\d+)?\s*[×x*]\s*\d+(?:\.\d+)?(?:\s*\S+)?)$/);
+    if (match) {
+      return { name: match[1].trim(), dimension: match[2].trim() };
+    }
+    return { name: item, dimension: '' };
+  });
+}
 
 export default function ProjectModelsTabs({
   models = [],
@@ -11,6 +30,7 @@ export default function ProjectModelsTabs({
 }) {
   const triggerRefs = useRef([]);
   const [, , prefersReduced] = useInViewOnce();
+  const [expandedSchedules, setExpandedSchedules] = useState({});
 
   if (!models || models.length === 0) return null;
 
@@ -190,12 +210,63 @@ export default function ProjectModelsTabs({
                               </span>
                             </div>
 
-                            <p
-                              style={stage2.style}
-                              className={`text-xs sm:text-sm text-maysar-cream/85 leading-relaxed ${stage2.className}`}
-                            >
-                              {m.description || '—'}
-                            </p>
+                            {(() => {
+                              const roomTiles = parseRoomSchedule(m.description);
+                              if (!roomTiles) {
+                                return (
+                                  <p
+                                    style={stage2.style}
+                                    className={`text-xs sm:text-sm text-maysar-cream/85 leading-relaxed ${stage2.className}`}
+                                  >
+                                    {m.description || '—'}
+                                  </p>
+                                );
+                              }
+                              const isScheduleExpanded = Boolean(expandedSchedules[modelKey]);
+                              const visibleTiles = isScheduleExpanded ? roomTiles : roomTiles.slice(0, 6);
+                              const hasMoreTiles = roomTiles.length > 6;
+                              return (
+                                <div style={stage2.style} className={stage2.className}>
+                                  <div className="grid grid-cols-2 gap-2.5">
+                                    {visibleTiles.map((tile, tIdx) => (
+                                      <div
+                                        key={`${tile.name}-${tIdx}`}
+                                        className="rounded-xl bg-maysar-deep border border-[#c4a46a]/30 px-3 py-2.5 text-right"
+                                      >
+                                        <div className="text-xs font-medium text-maysar-cream leading-snug">
+                                          {tile.name}
+                                        </div>
+                                        {tile.dimension && (
+                                          <div className="mt-1 text-[11px] font-bold text-maysar-gold tabular-nums">
+                                            {tile.dimension}
+                                          </div>
+                                        )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                  {hasMoreTiles && (
+                                    <button
+                                      type="button"
+                                      tabIndex={isOpen ? 0 : -1}
+                                      onClick={() =>
+                                        setExpandedSchedules((prev) => ({
+                                          ...prev,
+                                          [modelKey]: !prev[modelKey],
+                                        }))
+                                      }
+                                      className="mt-2.5 w-full flex items-center justify-center gap-1.5 rounded-xl bg-maysar-deep border border-[#c4a46a]/30 hover:border-[#c4a46a]/60 px-3 py-2 text-xs font-semibold text-maysar-gold transition-colors motion-reduce:transition-none"
+                                    >
+                                      <span>{isScheduleExpanded ? 'إخفاء' : 'التفاصيل'}</span>
+                                      <ChevronDown
+                                        className={`w-3.5 h-3.5 transition-transform duration-200 motion-reduce:transition-none ${
+                                          isScheduleExpanded ? 'rotate-180' : ''
+                                        }`}
+                                      />
+                                    </button>
+                                  )}
+                                </div>
+                              );
+                            })()}
 
                             <div
                               style={stage3.style}
