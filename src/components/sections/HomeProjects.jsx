@@ -29,12 +29,14 @@ function ZigzagProjectRow({ project, isReversed, revealDirection }) {
             className={`lg:col-span-5 relative aspect-[16/10] w-full bg-maysar-deep overflow-hidden ${isReversed ? 'lg:order-2' : ''
               }`}
           >
-            <img
-              src={project.heroImageUrl || '/images/shamkha/hero-exterior.webp'}
-              alt={project.name}
-              className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
-              loading="lazy"
-            />
+            {project.heroImageUrl && (
+              <img
+                src={project.heroImageUrl}
+                alt={project.name}
+                className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
+                loading="lazy"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-maysar-deep/75 via-transparent to-transparent pointer-events-none" />
             <div className="absolute top-4 right-4 z-10">
               <span className={`px-3 py-1 rounded-full text-[11px] font-bold border backdrop-blur-md shadow-xs ${badge.cls}`}>
