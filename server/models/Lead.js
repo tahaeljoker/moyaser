@@ -35,6 +35,42 @@ const leadSchema = new mongoose.Schema(
       validate: {
         validator: function (v) {
           return internationalPhoneRegex.test(String(v || '').replace(/[\s\-()]/g, ''));
+
+const internationalPhoneRegex = /^\+?[1-9]\d{7,14}$/;
+
+const leadSchema = new mongoose.Schema(
+  {
+    projectId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Project',
+      default: null,
+      index: true,
+    },
+    projectName: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    ticketNumber: {
+      type: String,
+      unique: true,
+      index: true,
+      trim: true,
+    },
+    fullName: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 3,
+      maxlength: 120,
+    },
+    phone: {
+      type: String,
+      required: true,
+      trim: true,
+      validate: {
+        validator: function (v) {
+          return internationalPhoneRegex.test(String(v || '').replace(/[\s\-()]/g, ''));
         },
         message: 'رقم الجوال يجب أن يكون رقماً دولياً صالحاً من 8 إلى 15 رقماً.',
       },
@@ -130,7 +166,7 @@ const leadSchema = new mongoose.Schema(
   }
 );
 
-leadSchema.pre('save', async function (next) {
+leadSchema.pre('save', async function () {
   if (this.isNew && !this.ticketNumber) {
     try {
       const lastLead = await mongoose
@@ -150,7 +186,6 @@ leadSchema.pre('save', async function (next) {
       this.ticketNumber = `MS-${Math.floor(1000 + Math.random() * 9000)}`;
     }
   }
-  next();
 });
 
 export const Lead = mongoose.models.Lead || mongoose.model('Lead', leadSchema);
