@@ -130,7 +130,7 @@ const leadSchema = new mongoose.Schema(
   }
 );
 
-leadSchema.pre('save', async function (next) {
+leadSchema.pre('save', async function () {
   if (this.isNew && !this.ticketNumber) {
     try {
       const lastLead = await mongoose
@@ -150,7 +150,6 @@ leadSchema.pre('save', async function (next) {
       this.ticketNumber = `MS-${Math.floor(1000 + Math.random() * 9000)}`;
     }
   }
-  next();
 });
 
 export const Lead = mongoose.models.Lead || mongoose.model('Lead', leadSchema);
